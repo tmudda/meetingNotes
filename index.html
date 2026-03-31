@@ -3,749 +3,928 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meeting Notes & Todo Manager</title>
+<title>MOM & Todos</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#f8f9fa;--surface:#fff;--surface2:#f3f4f6;--border:#e5e7eb;--border2:#d1d5db;
+  --bg:#f4f5f7;--surface:#fff;--surface2:#f3f4f6;--surface3:#e9eaec;
+  --border:#e5e7eb;--border2:#d1d5db;
   --text:#111827;--text2:#6b7280;--text3:#9ca3af;
   --blue:#2563eb;--blue-bg:#eff6ff;--blue-light:#dbeafe;--blue-text:#1e40af;
-  --green:#16a34a;--green-bg:#f0fdf4;--green-light:#dcfce7;--green-text:#15803d;
-  --red:#dc2626;--red-bg:#fef2f2;--red-light:#fee2e2;--red-text:#b91c1c;
-  --amber:#d97706;--amber-bg:#fffbeb;--amber-light:#fef3c7;--amber-text:#92400e;
-  --purple:#7c3aed;--purple-bg:#f5f3ff;--purple-light:#ede9fe;--purple-text:#5b21b6;
-  --orange:#ea580c;--orange-text:#9a3412;
-  --radius:8px;--radius-lg:12px;--shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
-  --shadow-lg:0 4px 16px rgba(0,0,0,.1),0 2px 6px rgba(0,0,0,.06);
+  --green:#16a34a;--green-light:#dcfce7;--green-text:#15803d;
+  --red:#dc2626;--red-light:#fee2e2;--red-text:#b91c1c;
+  --amber:#d97706;--amber-light:#fef3c7;--amber-text:#92400e;
+  --purple:#7c3aed;--purple-light:#ede9fe;--purple-text:#5b21b6;
+  --orange:#ea580c;--orange-light:#ffedd5;--orange-text:#9a3412;
+  --teal:#0d9488;--teal-light:#ccfbf1;--teal-text:#115e59;
+  --radius:8px;--radius-lg:12px;--radius-xl:16px;
+  --shadow:0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,.08);
+  --shadow-lg:0 8px 24px rgba(0,0,0,.12);
 }
 @media(prefers-color-scheme:dark){
   :root{
-    --bg:#0f172a;--surface:#1e293b;--surface2:#273449;--border:#334155;--border2:#475569;
-    --text:#f1f5f9;--text2:#94a3b8;--text3:#64748b;
-    --blue:#3b82f6;--blue-bg:#1e3a5f;--blue-light:#1e3a5f;--blue-text:#93c5fd;
-    --green:#22c55e;--green-bg:#14432a;--green-light:#14432a;--green-text:#86efac;
-    --red:#f87171;--red-bg:#450a0a;--red-light:#450a0a;--red-text:#fca5a5;
-    --amber:#fbbf24;--amber-bg:#451a03;--amber-light:#451a03;--amber-text:#fde68a;
-    --purple:#a78bfa;--purple-bg:#2e1065;--purple-light:#2e1065;--purple-text:#c4b5fd;
-    --orange:#fb923c;--orange-text:#fed7aa;
-    --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-lg:0 4px 16px rgba(0,0,0,.4);
+    --bg:#0d1117;--surface:#161b22;--surface2:#21262d;--surface3:#30363d;
+    --border:#30363d;--border2:#484f58;
+    --text:#e6edf3;--text2:#8b949e;--text3:#484f58;
+    --blue:#58a6ff;--blue-bg:#0d2444;--blue-light:#0d2444;--blue-text:#79b8ff;
+    --green:#3fb950;--green-light:#0f2d1a;--green-text:#7ee787;
+    --red:#f85149;--red-light:#2d0f0e;--red-text:#ff7b72;
+    --amber:#d29922;--amber-light:#2d1f00;--amber-text:#f0b429;
+    --purple:#a371f7;--purple-light:#1f1035;--purple-text:#d2a8ff;
+    --orange:#fb8f44;--orange-light:#2d1200;--orange-text:#ffa657;
+    --teal:#2dd4bf;--teal-light:#042f2e;--teal-text:#5eead4;
+    --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-md:0 4px 12px rgba(0,0,0,.4);--shadow-lg:0 8px 24px rgba(0,0,0,.5);
   }
 }
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
-/* Layout */
-.header{background:linear-gradient(135deg,#1e40af,#2563eb,#3b82f6);color:#fff;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.header-left h1{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
-.header-left p{font-size:.8rem;opacity:.75;margin-top:2px}
-.header-right{display:flex;gap:.5rem;flex-wrap:wrap}
-.container{max-width:1200px;margin:0 auto;padding:1.5rem}
-.nav{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
-.nav-inner{max-width:1200px;margin:0 auto;padding:.5rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.nav-tabs{display:flex;gap:2px}
-.tab{padding:.5rem 1rem;border-radius:var(--radius);border:none;background:none;color:var(--text2);font-size:.875rem;font-weight:500;cursor:pointer;transition:.15s all;display:flex;align-items:center;gap:6px}
-.tab:hover{background:var(--surface2);color:var(--text)}
-.tab.active{background:var(--blue-bg);color:var(--blue)}
-.tab-count{background:var(--surface2);color:var(--text2);padding:1px 7px;border-radius:12px;font-size:.7rem;font-weight:600}
-.tab.active .tab-count{background:var(--blue-light);color:var(--blue-text)}
-.nav-actions{display:flex;gap:.5rem}
-/* Buttons */
-.btn{display:inline-flex;align-items:center;gap:6px;padding:.45rem .9rem;border-radius:var(--radius);font-size:.8125rem;font-weight:500;cursor:pointer;border:none;transition:.15s all;white-space:nowrap}
-.btn:active{transform:scale(.98)}
-.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#1d4ed8}
-.btn-success{background:var(--green);color:#fff}.btn-success:hover{background:#15803d}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh}
+
+/* ── Layout ── */
+.app{display:flex;flex-direction:column;height:100vh}
+.header{background:var(--surface);border-bottom:1px solid var(--border);padding:.75rem 1.25rem;display:flex;align-items:center;gap:.75rem;flex-shrink:0;box-shadow:var(--shadow)}
+.header-logo{font-size:1rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.header-logo span{color:var(--blue)}
+.header-actions{margin-left:auto;display:flex;gap:.5rem;align-items:center}
+.body{display:flex;flex:1;overflow:hidden}
+.sidebar{width:200px;background:var(--surface);border-right:1px solid var(--border);padding:.75rem .5rem;flex-shrink:0;display:flex;flex-direction:column;gap:2px}
+.main{flex:1;overflow-y:auto;padding:1.25rem}
+@media(max-width:640px){.sidebar{display:none}.main{padding:1rem}}
+
+/* ── Sidebar nav ── */
+.nav-item{display:flex;align-items:center;gap:.6rem;padding:.5rem .75rem;border-radius:var(--radius);cursor:pointer;font-size:.8125rem;font-weight:500;color:var(--text2);border:none;background:none;width:100%;text-align:left;transition:.12s}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:var(--blue-bg);color:var(--blue)}
+.nav-item .count{margin-left:auto;background:var(--surface3);color:var(--text2);padding:1px 6px;border-radius:8px;font-size:.68rem;font-weight:600}
+.nav-item.active .count{background:var(--blue-light);color:var(--blue-text)}
+.nav-section{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);padding:.5rem .75rem .2rem;margin-top:.25rem}
+.nav-divider{height:1px;background:var(--border);margin:.5rem .25rem}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:.4rem .8rem;border-radius:var(--radius);font-size:.8rem;font-weight:500;cursor:pointer;border:none;transition:.12s;white-space:nowrap;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{opacity:.9}
+.btn-success{background:var(--green);color:#fff}.btn-success:hover{opacity:.9}
 .btn-ghost{background:none;border:1px solid var(--border2);color:var(--text)}.btn-ghost:hover{background:var(--surface2)}
-.btn-icon{padding:.4rem;border-radius:6px;background:none;border:none;cursor:pointer;color:var(--text2);display:inline-flex;align-items:center;transition:.15s all}
+.btn-sm{padding:.28rem .6rem;font-size:.75rem}
+.btn-xs{padding:.2rem .5rem;font-size:.7rem}
+.btn-icon{padding:.35rem;border-radius:6px;background:none;border:none;cursor:pointer;color:var(--text2);display:inline-flex;align-items:center;font-size:.8rem;transition:.12s;font-family:inherit}
 .btn-icon:hover{background:var(--surface2);color:var(--text)}
-.btn-icon.danger:hover{background:var(--red-bg);color:var(--red)}
+.btn-icon.del:hover{background:var(--red-light);color:var(--red)}
 .btn-icon.edit:hover{background:var(--blue-bg);color:var(--blue)}
-.btn-sm{padding:.3rem .65rem;font-size:.75rem}
-/* Cards */
+
+/* ── Quick capture FAB ── */
+.fab{position:fixed;bottom:1.5rem;right:1.5rem;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;border:none;cursor:pointer;font-size:1.3rem;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);z-index:50;transition:.2s;font-family:inherit}
+.fab:hover{transform:scale(1.08);opacity:.95}
+.fab:active{transform:scale(.95)}
+
+/* ── Cards ── */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
-.card-hover{transition:.15s all}.card-hover:hover{box-shadow:var(--shadow-lg);border-color:var(--border2)}
-/* Stats */
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem}
-@media(max-width:640px){.stats-grid{grid-template-columns:1fr}}
-.stat-card{background:var(--surface);border-radius:var(--radius-lg);padding:1.25rem;border:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
-.stat-card.blue{border-left:3px solid var(--blue)}
-.stat-card.purple{border-left:3px solid var(--purple)}
-.stat-card.red{border-left:3px solid var(--red)}
-.stat-card[onclick]{transition:.15s all}.stat-card[onclick]:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}.stat-card[onclick]:active{transform:scale(.98)}
-.stat-num{font-size:2rem;font-weight:700;line-height:1;color:var(--text)}
-.stat-label{font-size:.75rem;color:var(--text2);margin-top:4px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
-.stat-icon{font-size:1.75rem;opacity:.6}
-/* Forms */
-.form-group{margin-bottom:1rem}
-label.lbl{display:block;font-size:.8rem;font-weight:600;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
-input,textarea,select{width:100%;padding:.55rem .75rem;border:1px solid var(--border2);border-radius:var(--radius);font-size:.875rem;font-family:inherit;background:var(--surface);color:var(--text);transition:.15s border-color}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-textarea{resize:vertical;min-height:100px}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
-@media(max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr}}
-/* Search */
-.search-bar{position:relative;flex:1;max-width:280px}
-.search-bar input{padding:.45rem .75rem .45rem 2rem;width:100%}
-.search-icon{position:absolute;left:.6rem;top:50%;transform:translateY(-50%);color:var(--text3);pointer-events:none;font-size:.85rem}
-/* Tags/Badges */
-.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:12px;font-size:.7rem;font-weight:600;letter-spacing:.02em}
+.card-hover{transition:.15s}.card-hover:hover{box-shadow:var(--shadow-md);border-color:var(--border2)}
+
+/* ── Stat cards ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.25rem}
+@media(max-width:800px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:.9rem 1rem;cursor:pointer;transition:.15s;display:flex;justify-content:space-between;align-items:flex-start}
+.stat:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.stat.blue{border-left:3px solid var(--blue)}.stat.green{border-left:3px solid var(--green)}
+.stat.red{border-left:3px solid var(--red)}.stat.amber{border-left:3px solid var(--amber)}
+.stat-num{font-size:1.75rem;font-weight:700;line-height:1;color:var(--text)}
+.stat-label{font-size:.65rem;color:var(--text2);margin-top:3px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.stat-icon{font-size:1.3rem;opacity:.4}
+
+/* ── Forms ── */
+.form-row{margin-bottom:.75rem}
+.lbl{display:block;font-size:.7rem;font-weight:700;color:var(--text2);margin-bottom:3px;text-transform:uppercase;letter-spacing:.05em}
+input[type=text],input[type=date],textarea,select{width:100%;padding:.48rem .7rem;border:1px solid var(--border2);border-radius:var(--radius);font-size:.875rem;font-family:inherit;background:var(--surface);color:var(--text);transition:.12s}
+input[type=text]:focus,input[type=date]:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+textarea{resize:vertical;min-height:80px;line-height:1.6}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.65rem}
+@media(max-width:560px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+/* ── Badges / Tags ── */
+.badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:9px;font-size:.67rem;font-weight:600}
 .badge-blue{background:var(--blue-light);color:var(--blue-text)}
 .badge-green{background:var(--green-light);color:var(--green-text)}
 .badge-red{background:var(--red-light);color:var(--red-text)}
 .badge-amber{background:var(--amber-light);color:var(--amber-text)}
 .badge-purple{background:var(--purple-light);color:var(--purple-text)}
+.badge-orange{background:var(--orange-light);color:var(--orange-text)}
+.badge-teal{background:var(--teal-light);color:var(--teal-text)}
 .badge-gray{background:var(--surface2);color:var(--text2)}
-.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;background:var(--surface2);color:var(--text2);border-radius:12px;font-size:.75rem;border:1px solid var(--border)}
-.tag button{background:none;border:none;cursor:pointer;color:var(--text3);padding:0;line-height:1;font-size:.8rem;display:flex;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;background:var(--surface2);color:var(--text2);border-radius:9px;font-size:.7rem;border:1px solid var(--border)}
+.tag button{background:none;border:none;cursor:pointer;color:var(--text3);padding:0;line-height:1;font-size:.72rem;display:flex}
 .tag button:hover{color:var(--red)}
-/* Modal */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:200;animation:fadeIn .15s ease}
-.modal{background:var(--surface);border-radius:var(--radius-lg);width:100%;max-width:580px;max-height:92vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:slideUp .2s ease}
-.modal-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--surface);z-index:1}
-.modal-header h2{font-size:1.1rem;font-weight:700}
-.modal-body{padding:1.5rem}
-.modal-footer{padding:1rem 1.5rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:.75rem;position:sticky;bottom:0;background:var(--surface)}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-/* Meeting list items */
-.meeting-row{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;gap:1rem;align-items:flex-start;cursor:pointer;transition:.12s background}
-.meeting-row:last-child{border-bottom:none}
-.meeting-row:hover{background:var(--surface2)}
-.meeting-date-col{min-width:48px;text-align:center;background:var(--surface2);border-radius:var(--radius);padding:.35rem .5rem;line-height:1.2}
-.meeting-date-day{font-size:1.25rem;font-weight:700;color:var(--text)}
-.meeting-date-mon{font-size:.65rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);font-weight:600}
-.meeting-info{flex:1;min-width:0}
-.meeting-title{font-weight:600;color:var(--text);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meeting-meta{display:flex;gap:.75rem;margin-top:4px;flex-wrap:wrap}
-.meeting-actions{display:flex;gap:2px;opacity:0;transition:.12s opacity}
-.meeting-row:hover .meeting-actions{opacity:1}
-/* Todo items */
-.todo-row{padding:.875rem 1.25rem;border-bottom:1px solid var(--border);display:flex;gap:.875rem;align-items:flex-start;transition:.12s background}
+
+/* ── Modal ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:200;animation:fi .15s}
+.modal{background:var(--surface);border-radius:var(--radius-xl);width:100%;max-width:580px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:su .18s ease}
+.modal.modal-sm{max-width:420px}
+.modal.modal-wide{max-width:720px}
+.mhead{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--surface);z-index:1}
+.mhead h2{font-size:.9375rem;font-weight:700}
+.mbody{padding:1.25rem}
+.mfoot{padding:.875rem 1.25rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:.5rem;position:sticky;bottom:0;background:var(--surface)}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes su{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Quick capture ── */
+.qc-area{font-family:inherit;font-size:.875rem;width:100%;padding:.6rem .75rem;border:1px solid var(--border2);border-radius:var(--radius);background:var(--surface);color:var(--text);resize:none;line-height:1.7}
+.qc-area:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.qc-hint{font-size:.72rem;color:var(--text3);margin-top:.4rem;line-height:1.5}
+.qc-hint code{background:var(--surface2);padding:1px 4px;border-radius:4px;font-family:monospace;font-size:.7rem}
+
+/* ── MOM rows ── */
+.mom-row{padding:.875rem 1.1rem;border-bottom:1px solid var(--border);display:flex;gap:.75rem;cursor:pointer;transition:.1s;align-items:flex-start}
+.mom-row:last-child{border-bottom:none}
+.mom-row:hover{background:var(--surface2)}
+.date-badge{min-width:40px;text-align:center;background:var(--surface2);border-radius:var(--radius);padding:.25rem .35rem;line-height:1.2;flex-shrink:0}
+.date-day{font-size:1.05rem;font-weight:700;color:var(--text)}
+.date-mon{font-size:.58rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);font-weight:600}
+.mom-info{flex:1;min-width:0}
+.mom-title{font-weight:600;font-size:.875rem;margin-bottom:2px}
+.mom-preview{font-size:.75rem;color:var(--text2);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:4px}
+.mom-meta{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.mom-actions{display:flex;gap:1px;opacity:0;transition:.1s;flex-shrink:0}
+.mom-row:hover .mom-actions{opacity:1}
+
+/* ── Action item rows ── */
+.ai-row{display:flex;gap:.6rem;align-items:flex-start;padding:.65rem 1.1rem;border-bottom:1px solid var(--border);transition:.1s}
+.ai-row:last-child{border-bottom:none}
+.ai-row:hover{background:var(--surface2)}
+.ai-row.overdue{border-left:3px solid var(--red)}
+.ai-row.today{border-left:3px solid var(--amber)}
+.ai-cb{width:15px;height:15px;cursor:pointer;flex-shrink:0;margin-top:2px;accent-color:var(--blue)}
+.ai-body{flex:1;min-width:0}
+.ai-text{font-size:.875rem;font-weight:500;color:var(--text)}
+.ai-text.done{text-decoration:line-through;color:var(--text3)}
+.ai-meta{display:flex;gap:.35rem;margin-top:3px;flex-wrap:wrap;align-items:center}
+.ai-actions{display:flex;gap:1px;opacity:0;transition:.1s;flex-shrink:0}
+.ai-row:hover .ai-actions{opacity:1}
+.owner-chip{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;background:var(--orange-light);color:var(--orange-text);border-radius:9px;font-size:.68rem;font-weight:600}
+.owner-av{width:14px;height:14px;border-radius:50%;background:var(--orange);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.52rem;font-weight:700;flex-shrink:0}
+
+/* ── Todo rows ── */
+.todo-row{display:flex;gap:.65rem;align-items:flex-start;padding:.7rem 1.1rem;border-bottom:1px solid var(--border);transition:.1s}
 .todo-row:last-child{border-bottom:none}
 .todo-row:hover{background:var(--surface2)}
-.todo-cb{width:17px;height:17px;cursor:pointer;flex-shrink:0;margin-top:2px;accent-color:var(--blue)}
-.todo-content{flex:1;min-width:0}
-.todo-title{font-weight:500;color:var(--text);font-size:.875rem}
+.todo-row.overdue{border-left:3px solid var(--red)}
+.todo-row.today{border-left:3px solid var(--amber)}
+.todo-cb{width:15px;height:15px;cursor:pointer;flex-shrink:0;margin-top:2px;accent-color:var(--blue)}
+.todo-body{flex:1;min-width:0}
+.todo-title{font-size:.875rem;font-weight:500;color:var(--text)}
 .todo-title.done{text-decoration:line-through;color:var(--text3)}
-.todo-desc{font-size:.8rem;color:var(--text2);margin-top:3px}
-.todo-meta{display:flex;gap:.5rem;margin-top:6px;align-items:center;flex-wrap:wrap}
-.todo-actions{display:flex;gap:2px;opacity:0;transition:.12s opacity}
+.todo-desc{font-size:.75rem;color:var(--text2);margin-top:1px}
+.todo-meta{display:flex;gap:.35rem;margin-top:4px;flex-wrap:wrap;align-items:center}
+.todo-actions{display:flex;gap:1px;opacity:0;transition:.1s;flex-shrink:0}
 .todo-row:hover .todo-actions{opacity:1}
-/* Section headers */
-.section-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);padding:.5rem 1.25rem;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.5rem}
-/* Priority dots */
-.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.dot-high{background:var(--red)}
-.dot-medium{background:var(--amber)}
-.dot-low{background:var(--green)}
-/* Empty state */
-.empty{text-align:center;padding:3.5rem 1rem;color:var(--text3)}
-.empty-icon{font-size:2.5rem;display:block;margin-bottom:.75rem}
-.empty-title{font-size:.9rem;font-weight:600;color:var(--text2);margin-bottom:.35rem}
-/* Toast */
-.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:.6rem 1.2rem;border-radius:var(--radius);font-size:.8125rem;box-shadow:var(--shadow-lg);z-index:999;animation:slideUp .2s ease;pointer-events:none}
-/* Detail panel */
-.detail-badge-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
-.notes-content{background:var(--surface2);border-radius:var(--radius);padding:1rem;white-space:pre-wrap;font-size:.875rem;line-height:1.7;border:1px solid var(--border)}
-.attendee-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:var(--blue-light);color:var(--blue-text);border-radius:12px;font-size:.75rem;font-weight:500}
-.attendee-av{width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700}
-/* Overdue highlight */
-.overdue-row{border-left:3px solid var(--red)}
-.today-row{border-left:3px solid var(--amber)}
-/* Misc */
-.flex{display:flex}.items-center{align-items:center}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}
-.justify-between{display:flex;align-items:center;justify-content:space-between}
-.text-sm{font-size:.8rem}.text-xs{font-size:.72rem}.text-muted{color:var(--text2)}
-.mb-1{margin-bottom:.25rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}
-.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}
-.font-semibold{font-weight:600}.font-bold{font-weight:700}
-.w-full{width:100%}
-.filter-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
-.view-toggle{display:flex;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
-.view-toggle button{padding:.35rem .7rem;border:none;background:none;cursor:pointer;color:var(--text2);font-size:.8rem;transition:.12s all}
-.view-toggle button.active{background:var(--blue);color:#fff}
+
+/* ── Section header ── */
+.sh{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);padding:.4rem 1.1rem;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.35rem}
+
+/* ── People view ── */
+.person-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.1rem;cursor:pointer;transition:.15s}
+.person-card:hover{box-shadow:var(--shadow-md);border-color:var(--border2)}
+.person-av{width:36px;height:36px;border-radius:50%;background:var(--orange-light);color:var(--orange-text);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;flex-shrink:0}
+.progress-track{background:var(--surface3);border-radius:4px;height:5px;overflow:hidden;flex:1}
+.progress-fill{height:100%;border-radius:4px;transition:.3s width}
+.fill-green{background:var(--green)}.fill-amber{background:var(--amber)}.fill-red{background:var(--red)}
+
+/* ── In-form AI builder ── */
+.ai-builder{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:.65rem}
+.ai-builder-inputs{display:flex;gap:.4rem;margin-bottom:.4rem;flex-wrap:wrap}
+.ai-builder-inputs input{flex:1;min-width:100px}
+.built-ai-item{display:flex;align-items:center;gap:.5rem;padding:.3rem .5rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;margin-bottom:.3rem;font-size:.78rem}
+.built-ai-item .owner{background:var(--orange-light);color:var(--orange-text);padding:1px 5px;border-radius:7px;font-size:.67rem;font-weight:600}
+.built-ai-item button{margin-left:auto;background:none;border:none;cursor:pointer;color:var(--text3);font-size:.75rem}
+.built-ai-item button:hover{color:var(--red)}
+
+/* ── Owner filter pills ── */
+.pill-row{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.75rem;align-items:center}
+.pill{padding:3px 10px;border-radius:10px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);font-size:.73rem;font-weight:500;cursor:pointer;transition:.12s}
+.pill:hover{border-color:var(--orange);color:var(--orange)}
+.pill.active{background:var(--orange-light);color:var(--orange-text);border-color:var(--orange)}
+
+/* ── Progress detail modal ── */
+.detail-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);margin-bottom:.4rem}
+.notes-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem .875rem;white-space:pre-wrap;font-size:.8125rem;line-height:1.75}
+.attendee-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;background:var(--blue-light);color:var(--blue-text);border-radius:9px;font-size:.72rem;font-weight:500}
+.av-blue{width:15px;height:15px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.52rem;font-weight:700;flex-shrink:0}
+
+/* ── Empty state ── */
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--text3)}
+.empty-icon{font-size:1.75rem;display:block;margin-bottom:.4rem}
+.empty-title{font-size:.8125rem;font-weight:600;color:var(--text2);margin-bottom:.2rem}
+
+/* ── Filter banner ── */
+.filter-banner{display:flex;align-items:center;gap:.65rem;padding:.5rem .875rem;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.875rem;font-size:.8rem}
+
+/* ── Search ── */
+.search-wrap{position:relative;flex:1;max-width:260px}
+.search-wrap input{padding:.38rem .65rem .38rem 1.75rem}
+.search-icon{position:absolute;left:.55rem;top:50%;transform:translateY(-50%);color:var(--text3);font-size:.75rem;pointer-events:none}
+
+/* ── Toast ── */
+.toast{position:fixed;bottom:1.25rem;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:.5rem 1rem;border-radius:var(--radius);font-size:.78rem;box-shadow:var(--shadow-lg);z-index:999;pointer-events:none;animation:su .2s ease}
+
+/* ── Dot ── */
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dot-high{background:var(--red)}.dot-med{background:var(--amber)}.dot-low{background:var(--green)}
+
+/* ── Misc utils ── */
+.flex{display:flex}.items-center{align-items:center}
+.jbet{display:flex;align-items:center;justify-content:space-between}
+.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}
+.muted{color:var(--text2)}.xs{font-size:.72rem}.sm{font-size:.8rem}
+.mb2{margin-bottom:.5rem}.mb3{margin-bottom:.75rem}.mb4{margin-bottom:1rem}
+.mt2{margin-top:.5rem}.mt3{margin-top:.75rem}
+.fw6{font-weight:600}.fw7{font-weight:700}
+.page-title{font-size:1.0625rem;font-weight:700;margin-bottom:1rem;color:var(--text)}
+.filter-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.875rem}
 </style>
 </head>
 <body>
-<div class="header">
-  <div class="header-left">
-    <h1>Meeting Notes</h1>
-    <p>Track meetings &amp; action items</p>
+<div class="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-logo">📝 <span>MOM</span> & Todos</div>
+    <div class="header-actions">
+      <button class="btn btn-ghost btn-sm" onclick="app.exportData()">↓ Export</button>
+      <label class="btn btn-ghost btn-sm" style="cursor:pointer">↑ Import<input type="file" accept=".json" onchange="app.importData(event)" style="display:none"></label>
+    </div>
   </div>
-  <div class="header-right">
-    <button class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="app.exportData()">↓ Export</button>
-    <label class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.3);cursor:pointer">
-      ↑ Import
-      <input type="file" accept=".json" onchange="app.importData(event)" style="display:none">
-    </label>
+
+  <div class="body">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="nav-section">Workspace</div>
+      <button class="nav-item active" id="nav-dashboard" onclick="app.go('dashboard')">🏠 Dashboard</button>
+      <div class="nav-divider"></div>
+      <div class="nav-section">Capture</div>
+      <button class="nav-item" id="nav-mom" onclick="app.go('mom')">📝 MOM <span class="count" id="c-mom">0</span></button>
+      <button class="nav-item" id="nav-actions" onclick="app.go('actions')">📋 Action Items <span class="count" id="c-actions">0</span></button>
+      <button class="nav-item" id="nav-todos" onclick="app.go('todos')">✅ Todos <span class="count" id="c-todos">0</span></button>
+      <div class="nav-divider"></div>
+      <div class="nav-section">People</div>
+      <button class="nav-item" id="nav-people" onclick="app.go('people')">👥 By Person</button>
+    </div>
+
+    <!-- Main -->
+    <div class="main" id="main"></div>
   </div>
 </div>
 
-<nav class="nav">
-  <div class="nav-inner">
-    <div class="nav-tabs">
-      <button class="tab active" id="tab-dashboard" onclick="app.setView('dashboard')">
-        Dashboard
-      </button>
-      <button class="tab" id="tab-meetings" onclick="app.setView('meetings')">
-        Meetings <span class="tab-count" id="meeting-count">0</span>
-      </button>
-      <button class="tab" id="tab-todos" onclick="app.setView('todos')">
-        Todos <span class="tab-count" id="todo-count">0</span>
-      </button>
-    </div>
-    <div class="nav-actions">
-      <button class="btn btn-success btn-sm" onclick="app.showMeetingForm()">+ Meeting</button>
-      <button class="btn btn-primary btn-sm" onclick="app.showTodoForm()">+ Todo</button>
-    </div>
-  </div>
-</nav>
-
-<div class="container" id="content"></div>
+<!-- FAB -->
+<button class="fab" onclick="app.quickCapture()" title="Quick capture (after a meeting)">+</button>
 
 <script>
 const app = {
-  meetings: [], todos: [],
-  currentView: 'dashboard',
-  currentAttendees: [], currentTags: [], currentTodoTags: [],
-  searchQ: '', todoFilter: '',
+  notes:[], todos:[],
+  view:'dashboard', ownerFilter:'', todoFilter:'', personView:null,
+  _tags:[], _attendees:[], _ais:[], _ttags:[],
 
-  init() {
-    try {
-      const m = localStorage.getItem('meetings');
-      const t = localStorage.getItem('todos');
-      this.meetings = m ? JSON.parse(m) : this.sampleData().meetings;
-      this.todos = t ? JSON.parse(t) : this.sampleData().todos;
-    } catch(e) { this.meetings = []; this.todos = []; }
+  init(){
+    try{
+      const n=localStorage.getItem('v2_notes'), t=localStorage.getItem('v2_todos');
+      this.notes = n?JSON.parse(n):this.seed().notes;
+      this.todos = t?JSON.parse(t):this.seed().todos;
+    }catch{this.notes=[];this.todos=[];}
     this.render();
   },
 
-  sampleData() {
-    const today = new Date().toISOString().split('T')[0];
-    const yest = new Date(Date.now()-86400000).toISOString().split('T')[0];
-    return {
-      meetings: [
-        {id:'m1',title:'Weekly 1-1 with Prasanna',type:'1-1',date:today,time:'10:00',attendees:['Prasanna','Tavi'],tags:['sprint','follow-up'],notes:'Discussed sprint progress. Action: Review Q2 roadmap by Friday.\nKey decisions: Will onboard new PM next month.',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()},
-        {id:'m2',title:'APEX Team Standup',type:'team',date:yest,time:'09:30',attendees:['Hebrews','Neethu','Luqman','Kavya'],tags:['standup'],notes:'Sprint day 3. Blocking issue on Heliosnext patch alert — Luqman investigating.',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}
+  seed(){
+    const t=new Date().toISOString().split('T')[0];
+    const y=new Date(Date.now()-86400000).toISOString().split('T')[0];
+    const d2=new Date(Date.now()-2*86400000).toISOString().split('T')[0];
+    return{
+      notes:[
+        {id:'n1',title:'RTB Daily Syncup',date:t,attendees:['Hebrews','Neethu','Luqman','Kavya','Tavi'],tags:['rtb','incident'],
+         notes:'Heliosnext patch decline alert recurring.\nRoot cause: incorrect manifest via evergreen rollout — sandbox changes leaked to prod.\nPattern correlates with Elmo ramp for Brazil VISA PPCP transactions.',
+         ais:[
+           {id:'a1',text:'Confirm if auto-rollout is reintroducing bad manifest',owner:'Luqman',due:t,done:false},
+           {id:'a2',text:'Check if Brazil 3DS ramp needs to be paused',owner:'Kavya',due:t,done:false},
+           {id:'a3',text:'Send RCA update to stakeholders by EOD',owner:'Tavi',due:t,done:true,closedAt:new Date().toISOString()}
+         ],createdAt:new Date().toISOString()},
+        {id:'n2',title:'VAT GS – Handoff from Doug',date:y,attendees:['Doug','Tavi','Abhishek','Ricardo'],tags:['vat','handoff'],
+         notes:'Doug leaving April 2nd. Knowledge transfer on MX VAT GS.\nNegative fees fix slated for Q2. Brazil VAT GS in EP testing.',
+         ais:[
+           {id:'a4',text:'Finalize handoff doc before April 2',owner:'Abhishek',due:y,done:false},
+           {id:'a5',text:'Set up follow-up cadence with new owners',owner:'Tavi',due:y,done:true,closedAt:new Date().toISOString()},
+           {id:'a6',text:'Confirm Q2 ETA for negative fees fix',owner:'Ricardo',due:'',done:false}
+         ],createdAt:new Date().toISOString()},
+        {id:'n3',title:'PPDC Auto Top-Up Sync',date:d2,attendees:['Tavi','Ravi','Neethu'],tags:['ppdc'],
+         notes:'Sprint progress review. Blocking issue on AU merchant routing resolved.\nNew sprint goal: complete E2E testing by end of week.',
+         ais:[
+           {id:'a7',text:'Share updated E2E test plan',owner:'Neethu',due:t,done:false},
+           {id:'a8',text:'Escalate AU routing fix to platform team',owner:'Tavi',due:d2,done:true,closedAt:new Date().toISOString()}
+         ],createdAt:new Date().toISOString()}
       ],
-      todos: [
-        {id:'t1',title:'Review Q2 roadmap',description:'Cross-check with Doug\'s handoff notes',priority:'high',dueDate:today,status:'not-started',tags:['roadmap'],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()},
-        {id:'t2',title:'Follow up on Heliosnext RCA',priority:'high',dueDate:yest,status:'not-started',tags:['incident'],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()},
-        {id:'t3',title:'Update VAT GS handoff doc',priority:'medium',dueDate:'',status:'in-progress',tags:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}
+      todos:[
+        {id:'t1',title:'Review Q2 roadmap priorities',desc:'Cross-check with Doug handoff notes',priority:'high',due:t,status:'open',tags:['roadmap'],createdAt:new Date().toISOString()},
+        {id:'t2',title:'Update MX LE merchant contacts',desc:'',priority:'medium',due:'',status:'open',tags:[],createdAt:new Date().toISOString()}
       ]
     };
   },
 
-  save() {
-    localStorage.setItem('meetings', JSON.stringify(this.meetings));
-    localStorage.setItem('todos', JSON.stringify(this.todos));
+  save(){
+    localStorage.setItem('v2_notes',JSON.stringify(this.notes));
+    localStorage.setItem('v2_todos',JSON.stringify(this.todos));
   },
 
-  toast(msg, dur=2000) {
+  toast(msg){
     document.querySelectorAll('.toast').forEach(t=>t.remove());
     const t=document.createElement('div');t.className='toast';t.textContent=msg;
-    document.body.appendChild(t);setTimeout(()=>t.remove(),dur);
+    document.body.appendChild(t);setTimeout(()=>t.remove(),2200);
   },
 
-  setView(v) {
-    this.currentView=v; this.searchQ=''; this.todoFilter='';
+  go(v, sub){
+    this.view=v; this.ownerFilter=''; this.todoFilter='';
+    if(sub) this.personView=sub; else if(v!=='people') this.personView=null;
     this.render();
-    ['dashboard','meetings','todos'].forEach(id=>{
-      document.getElementById('tab-'+id)?.classList.toggle('active',id===v);
-    });
+    document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+    document.getElementById('nav-'+v)?.classList.add('active');
   },
 
-  setViewFiltered(v, filter) {
-    this.currentView=v; this.searchQ=''; this.todoFilter=filter;
-    this.render();
-    ['dashboard','meetings','todos'].forEach(id=>{
-      document.getElementById('tab-'+id)?.classList.toggle('active',id===v);
-    });
+  // all action items flattened
+  allAis(){ return this.notes.flatMap(n=>(n.ais||[]).map(a=>({...a,noteTitle:n.title,noteId:n.id,noteDate:n.date}))); },
+  allOwners(){ return [...new Set(this.allAis().map(a=>a.owner).filter(Boolean))].sort(); },
+
+  render(){
+    const all=this.allAis();
+    document.getElementById('c-mom').textContent=this.notes.length;
+    document.getElementById('c-actions').textContent=all.filter(a=>!a.done).length;
+    document.getElementById('c-todos').textContent=this.todos.filter(t=>t.status!=='done').length;
+    const m=document.getElementById('main');
+    if(this.view==='dashboard') m.innerHTML=this.vDashboard();
+    else if(this.view==='mom') m.innerHTML=this.vMom();
+    else if(this.view==='actions') m.innerHTML=this.vActions();
+    else if(this.view==='todos') m.innerHTML=this.vTodos();
+    else if(this.view==='people') m.innerHTML=this.vPeople();
   },
 
-  render() {
-    const c=document.getElementById('content');
-    document.getElementById('meeting-count').textContent=this.meetings.length;
-    document.getElementById('todo-count').textContent=this.todos.filter(t=>t.status!=='completed').length;
-    if(this.currentView==='dashboard') c.innerHTML=this.renderDashboard();
-    else if(this.currentView==='meetings') c.innerHTML=this.renderMeetings();
-    else c.innerHTML=this.renderTodos();
-  },
-
-  // ─── Dashboard ───
-  renderDashboard() {
+  // ─── Dashboard ────────────────────────────────────────
+  vDashboard(){
     const today=new Date().toISOString().split('T')[0];
-    const weekAgo=new Date(Date.now()-7*86400000);
-    const pending=this.todos.filter(t=>t.status!=='completed').length;
-    const overdue=this.todos.filter(t=>t.status!=='completed'&&t.dueDate&&t.dueDate<today).length;
-    const weekMtgs=this.meetings.filter(m=>new Date(m.date)>=weekAgo).length;
-    const todayTodos=this.todos.filter(t=>t.status!=='completed'&&t.dueDate===today);
-    const overdueTodos=this.todos.filter(t=>t.status!=='completed'&&t.dueDate&&t.dueDate<today);
-    const recent=this.meetings.slice(0,5);
-
+    const wk=new Date(Date.now()-7*864e5);
+    const all=this.allAis();
+    const openAis=all.filter(a=>!a.done);
+    const overdueAis=openAis.filter(a=>a.due&&a.due<today);
+    const momWk=this.notes.filter(n=>new Date(n.date)>=wk).length;
+    const pendT=this.todos.filter(t=>t.status!=='done').length;
+    const urgent=[...all.filter(a=>!a.done&&a.due&&a.due<=today)].slice(0,6);
+    const owners=this.allOwners();
+    const ownerCards=owners.slice(0,5).map(o=>{
+      const mine=all.filter(a=>a.owner===o);
+      const dn=mine.filter(a=>a.done).length;
+      const pct=mine.length?Math.round(dn/mine.length*100):0;
+      const fc=pct===100?'fill-green':pct>=50?'fill-amber':'fill-red';
+      return `<div class="flex items-center gap-2 mb2" style="cursor:pointer" onclick="app.go('people','${o}')">
+        <span class="xs muted" style="min-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o}</span>
+        <div class="progress-track"><div class="progress-fill ${fc}" style="width:${pct}%"></div></div>
+        <span class="xs muted" style="min-width:36px;text-align:right">${dn}/${mine.length}</span>
+      </div>`;
+    }).join('');
+    const recentMom=this.notes.slice(0,4);
     return `
     <div class="stats-grid">
-      <div class="stat-card blue" onclick="app.setView('meetings')" style="cursor:pointer" title="View all meetings">
-        <div><div class="stat-label">Meetings this week</div><div class="stat-num">${weekMtgs}</div></div>
-        <span class="stat-icon">📅</span>
-      </div>
-      <div class="stat-card purple" onclick="app.setViewFiltered('todos','pending')" style="cursor:pointer" title="View pending todos">
-        <div><div class="stat-label">Pending todos</div><div class="stat-num">${pending}</div></div>
-        <span class="stat-icon">✅</span>
-      </div>
-      <div class="stat-card red" onclick="app.setViewFiltered('todos','overdue')" style="cursor:pointer" title="View overdue items">
-        <div><div class="stat-label">Overdue items</div><div class="stat-num">${overdue}</div></div>
-        <span class="stat-icon">⚠️</span>
-      </div>
+      <div class="stat blue" onclick="app.go('mom')"><div><div class="stat-label">MOM this week</div><div class="stat-num">${momWk}</div></div><span class="stat-icon">📝</span></div>
+      <div class="stat amber" onclick="app.go('actions')"><div><div class="stat-label">Open actions</div><div class="stat-num">${openAis.length}</div></div><span class="stat-icon">📋</span></div>
+      <div class="stat red" onclick="app.go('actions');app.todoFilter='overdue';app.render()"><div><div class="stat-label">Overdue actions</div><div class="stat-num">${overdueAis.length}</div></div><span class="stat-icon">⚠️</span></div>
+      <div class="stat green" onclick="app.go('todos')"><div><div class="stat-label">Pending todos</div><div class="stat-num">${pendT}</div></div><span class="stat-icon">✅</span></div>
     </div>
-    <div class="grid-2">
-      <div class="card">
-        <div class="justify-between" style="padding:1rem 1.25rem;border-bottom:1px solid var(--border)">
-          <span class="font-semibold">Recent meetings</span>
-          <button class="btn btn-ghost btn-sm" onclick="app.setView('meetings')">View all →</button>
-        </div>
-        ${recent.length===0?`<div class="empty"><span class="empty-icon">📝</span><div class="empty-title">No meetings yet</div></div>`:`
-          <div>${recent.map(m=>this.meetingRowHtml(m,true)).join('')}</div>
-        `}
-      </div>
-      <div class="card">
-        <div class="justify-between" style="padding:1rem 1.25rem;border-bottom:1px solid var(--border)">
-          <span class="font-semibold">Action items</span>
-          <button class="btn btn-ghost btn-sm" onclick="app.setView('todos')">View all →</button>
-        </div>
-        ${overdue===0&&todayTodos.length===0?`<div class="empty"><span class="empty-icon">🎉</span><div class="empty-title">All clear!</div><div class="text-xs text-muted">No overdue or due-today items</div></div>`:`
-          <div>
-            ${overdueTodos.length?`<div class="section-title">🔴 Overdue (${overdueTodos.length})</div>${overdueTodos.slice(0,3).map(t=>this.todoRowHtml(t)).join('')}`:''}
-            ${todayTodos.length?`<div class="section-title">🟠 Due today (${todayTodos.length})</div>${todayTodos.map(t=>this.todoRowHtml(t)).join('')}`:''}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.875rem">
+      <div>
+        <div class="card">
+          <div class="jbet" style="padding:.75rem 1.1rem;border-bottom:1px solid var(--border)">
+            <span class="fw6 sm">Recent MOM</span>
+            <button class="btn btn-ghost btn-xs" onclick="app.go('mom')">All →</button>
           </div>
-        `}
-      </div>
-    </div>`;
-  },
-
-  // ─── Meetings ───
-  renderMeetings() {
-    const q=this.searchQ.toLowerCase();
-    const filtered=q?this.meetings.filter(m=>m.title.toLowerCase().includes(q)||(m.attendees||[]).some(a=>a.toLowerCase().includes(q))||(m.tags||[]).some(t=>t.toLowerCase().includes(q))):this.meetings;
-    return `
-    <div class="filter-row">
-      <div class="search-bar" style="max-width:320px">
-        <span class="search-icon">🔍</span>
-        <input placeholder="Search meetings…" value="${this.searchQ}" oninput="app.searchQ=this.value;app.renderMeetingList()" id="mtg-search">
-      </div>
-      <span class="text-sm text-muted">${filtered.length} meeting${filtered.length!==1?'s':''}</span>
-    </div>
-    <div class="card" id="meeting-list">
-      ${filtered.length===0?`<div class="empty"><span class="empty-icon">📝</span><div class="empty-title">${this.searchQ?'No matches':'No meetings yet'}</div></div>`:
-        filtered.map(m=>this.meetingRowHtml(m,false)).join('')}
-    </div>`;
-  },
-
-  renderMeetingList() {
-    const q=this.searchQ.toLowerCase();
-    const filtered=q?this.meetings.filter(m=>m.title.toLowerCase().includes(q)||(m.attendees||[]).some(a=>a.toLowerCase().includes(q))||(m.tags||[]).some(t=>t.toLowerCase().includes(q))):this.meetings;
-    const list=document.getElementById('meeting-list');
-    if(list) list.innerHTML=filtered.length===0?`<div class="empty"><span class="empty-icon">📝</span><div class="empty-title">${this.searchQ?'No matches':'No meetings yet'}</div></div>`:filtered.map(m=>this.meetingRowHtml(m,false)).join('');
-    const countEl=document.querySelector('.filter-row .text-muted');
-    if(countEl) countEl.textContent=`${filtered.length} meeting${filtered.length!==1?'s':''}`;
-  },
-
-  meetingRowHtml(m,compact) {
-    const d=new Date(m.date+'T12:00:00');
-    const day=d.getDate();
-    const mon=d.toLocaleString('default',{month:'short'}).toUpperCase();
-    const typeColors={'1-1':'badge-blue','team':'badge-green','stakeholder':'badge-purple','design-review':'badge-amber','other':'badge-gray'};
-    const safeM=JSON.stringify(m).replace(/'/g,"\\'").replace(/"/g,'&quot;');
-    return `
-    <div class="meeting-row" onclick='app.showMeetingDetail(${JSON.stringify(m).replace(/'/g,"\\'")})'> 
-      <div class="meeting-date-col">
-        <div class="meeting-date-day">${day}</div>
-        <div class="meeting-date-mon">${mon}</div>
-      </div>
-      <div class="meeting-info">
-        <div class="meeting-title">${this.esc(m.title)}</div>
-        <div class="meeting-meta">
-          ${m.time?`<span class="text-xs text-muted">🕐 ${m.time}</span>`:''}
-          ${m.attendees?.length?`<span class="text-xs text-muted">👥 ${m.attendees.join(', ')}</span>`:''}
-          <span class="badge ${typeColors[m.type]||'badge-gray'}">${m.type}</span>
-          ${(m.tags||[]).map(t=>`<span class="badge badge-gray">#${t}</span>`).join('')}
+          ${recentMom.length===0?`<div class="empty"><span class="empty-icon">📝</span><div class="empty-title">No MOM yet</div></div>`:`<div>${recentMom.map(n=>this.momRow(n,true)).join('')}</div>`}
         </div>
-        ${!compact&&m.notes?`<div class="text-xs text-muted mt-1" style="display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden">${this.esc(m.notes)}</div>`:''}
       </div>
-      <div class="meeting-actions">
-        <button class="btn-icon edit" onclick='event.stopPropagation();app.showMeetingForm(${JSON.stringify(m).replace(/'/g,"\\'")})'title="Edit">✏️</button>
-        <button class="btn-icon danger" onclick='event.stopPropagation();app.deleteMeeting("${m.id}")' title="Delete">🗑️</button>
+      <div style="display:flex;flex-direction:column;gap:.875rem">
+        <div class="card">
+          <div class="jbet" style="padding:.75rem 1.1rem;border-bottom:1px solid var(--border)">
+            <span class="fw6 sm">Urgent action items</span>
+            <button class="btn btn-ghost btn-xs" onclick="app.go('actions')">All →</button>
+          </div>
+          ${urgent.length===0?`<div class="empty" style="padding:1.25rem"><span class="empty-icon">🎉</span><div class="empty-title">All clear!</div></div>`:urgent.map(a=>this.aiRow(a,true)).join('')}
+        </div>
+        ${owners.length?`
+        <div class="card">
+          <div class="jbet" style="padding:.75rem 1.1rem;border-bottom:1px solid var(--border)">
+            <span class="fw6 sm">Closure by person</span>
+            <button class="btn btn-ghost btn-xs" onclick="app.go('people')">Details →</button>
+          </div>
+          <div style="padding:.6rem 1.1rem">${ownerCards}</div>
+        </div>`:''}
       </div>
     </div>`;
   },
 
-  // ─── Todos ───
-  renderTodos() {
+  // ─── MOM list ─────────────────────────────────────────
+  vMom(){
+    return `
+    <div class="page-title">Minutes of Meeting</div>
+    <div class="filter-row">
+      <div class="search-wrap"><span class="search-icon">🔍</span><input placeholder="Search MOM…" oninput="app.searchMom(this.value)"></div>
+      <span class="xs muted">${this.notes.length} note${this.notes.length!==1?'s':''}</span>
+    </div>
+    <div class="card" id="mom-list">
+      ${this.notes.length===0
+        ?`<div class="empty"><span class="empty-icon">📝</span><div class="empty-title">No MOM yet</div><div class="xs muted">Hit the + button after your next meeting</div></div>`
+        :this.notes.map(n=>this.momRow(n,false)).join('')}
+    </div>`;
+  },
+
+  momRow(n,compact){
+    const d=new Date(n.date+'T12:00:00');
+    const day=d.getDate(), mon=d.toLocaleString('default',{month:'short'}).toUpperCase();
+    const ais=n.ais||[], dn=ais.filter(a=>a.done).length;
+    const pct=ais.length?Math.round(dn/ais.length*100):null;
+    const fc=pct===100?'fill-green':pct>=50?'fill-amber':'fill-red';
+    const sm=JSON.stringify(n).replace(/'/g,"\\'");
+    return `
+    <div class="mom-row" onclick='app.momDetail(${sm})'>
+      <div class="date-badge"><div class="date-day">${day}</div><div class="date-mon">${mon}</div></div>
+      <div class="mom-info">
+        <div class="mom-title">${this.e(n.title)}</div>
+        ${!compact&&n.notes?`<div class="mom-preview">${this.e(n.notes)}</div>`:''}
+        <div class="mom-meta">
+          ${(n.attendees||[]).length?`<span class="xs muted">👥 ${n.attendees.slice(0,3).join(', ')}${n.attendees.length>3?' +'+(n.attendees.length-3):''}</span>`:''}
+          ${ais.length?`<span class="badge ${pct===100?'badge-green':pct>0?'badge-amber':'badge-gray'}">${dn}/${ais.length} closed</span>`:''}
+          ${(n.tags||[]).map(t=>`<span class="badge badge-gray">#${t}</span>`).join('')}
+        </div>
+        ${ais.length&&!compact?`<div style="display:flex;align-items:center;gap:.4rem;margin-top:5px"><div class="progress-track" style="max-width:120px"><div class="progress-fill ${fc}" style="width:${pct}%"></div></div><span class="xs muted">${pct}%</span></div>`:''}
+      </div>
+      <div class="mom-actions">
+        <button class="btn-icon edit" onclick='event.stopPropagation();app.editMom(${sm})' title="Edit">✏️</button>
+        <button class="btn-icon del" onclick='event.stopPropagation();app.delMom("${n.id}")' title="Delete">🗑️</button>
+      </div>
+    </div>`;
+  },
+
+  searchMom(q){
+    const ql=q.toLowerCase();
+    const list=document.getElementById('mom-list');if(!list)return;
+    const f=q?this.notes.filter(n=>n.title.toLowerCase().includes(ql)||(n.notes||'').toLowerCase().includes(ql)||(n.tags||[]).some(t=>t.toLowerCase().includes(ql))||(n.attendees||[]).some(a=>a.toLowerCase().includes(ql))):this.notes;
+    list.innerHTML=f.length===0?`<div class="empty"><span class="empty-icon">🔍</span><div class="empty-title">No matches</div></div>`:f.map(n=>this.momRow(n,false)).join('');
+  },
+
+  // ─── Action Items view ────────────────────────────────
+  vActions(){
+    const today=new Date().toISOString().split('T')[0];
+    let all=this.allAis();
+    const owners=this.allOwners();
+    if(this.ownerFilter) all=all.filter(a=>a.owner===this.ownerFilter);
+    const open=all.filter(a=>!a.done);
+    const done=all.filter(a=>a.done);
+    const overdue=open.filter(a=>a.due&&a.due<today);
+    const dueT=open.filter(a=>a.due===today);
+    const upco=open.filter(a=>a.due&&a.due>today);
+    const noD=open.filter(a=>!a.due);
+    const sec=(lbl,items,cls)=>items.length===0?'':
+      `<div class="sh">${lbl} <span style="opacity:.6">${items.length}</span></div>${items.map(a=>this.aiRow(a,false,cls)).join('')}`;
+    const banner=this.todoFilter==='overdue'?`
+      <div class="filter-banner"><span class="fw6">🔴 Overdue actions</span><span class="muted">${overdue.length} items</span>
+      <button class="btn btn-ghost btn-xs" style="margin-left:auto" onclick="app.todoFilter='';app.render()">✕ Clear</button></div>`:'';
+    const body=this.todoFilter==='overdue'
+      ?(overdue.length?sec('🔴 Overdue',overdue,'overdue'):`<div class="empty"><span class="empty-icon">🎉</span><div class="empty-title">No overdue actions!</div></div>`)
+      :(all.length===0?`<div class="empty"><span class="empty-icon">📋</span><div class="empty-title">No action items yet</div><div class="xs muted">Add them when writing a MOM</div></div>`
+        :`${sec('🔴 Overdue',overdue,'overdue')}${sec('🟠 Due today',dueT,'today')}${sec('🟢 Upcoming',upco,'')}${sec('⚪ No due date',noD,'')}${sec('✅ Done',done,'')}` );
+    return `
+    <div class="page-title">Action Items</div>
+    <div class="filter-row">
+      <div class="search-wrap"><span class="search-icon">🔍</span><input placeholder="Search actions…" oninput="app.searchAi(this.value)"></div>
+      <span class="xs muted">${open.length} open · ${done.length} closed</span>
+    </div>
+    ${owners.length?`<div class="pill-row"><span class="xs muted">Owner:</span>${owners.map(o=>`<button class="pill${this.ownerFilter===o?' active':''}" onclick="app.ownerFilter=app.ownerFilter==='${o}'?'':'${o}';app.render()">${o}</button>`).join('')}${this.ownerFilter?`<button class="btn btn-ghost btn-xs" onclick="app.ownerFilter='';app.render()">✕ Clear</button>`:''}</div>`:''}
+    ${banner}<div class="card" id="ai-list">${body}</div>`;
+  },
+
+  aiRow(a, compact, cls){
+    const today=new Date().toISOString().split('T')[0];
+    const od=!a.done&&a.due&&a.due<today;
+    const rowCls=cls||(od?'overdue':a.due===today?'today':'');
+    const due=a.due?new Date(a.due+'T12:00:00').toLocaleDateString('en',{month:'short',day:'numeric'}):'';
+    return `
+    <div class="ai-row ${rowCls}">
+      <input type="checkbox" class="ai-cb" ${a.done?'checked':''} onchange="app.toggleAi('${a.noteId}','${a.id}',this)">
+      <div class="ai-body">
+        <div class="ai-text${a.done?' done':''}">${this.e(a.text)}</div>
+        <div class="ai-meta">
+          ${a.owner?`<span class="owner-chip"><span class="owner-av">${a.owner[0].toUpperCase()}</span>${a.owner}</span>`:''}
+          ${due?`<span class="xs muted">📅 ${due}</span>`:''}
+          ${!compact&&a.noteTitle?`<span class="xs muted">↳ ${this.e(a.noteTitle)}</span>`:''}
+          ${a.done&&a.closedAt?`<span class="badge badge-green">closed ${new Date(a.closedAt).toLocaleDateString('en',{month:'short',day:'numeric'})}</span>`:''}
+        </div>
+      </div>
+    </div>`;
+  },
+
+  searchAi(q){
+    const ql=q.toLowerCase(), today=new Date().toISOString().split('T')[0];
+    let all=this.allAis();
+    if(this.ownerFilter) all=all.filter(a=>a.owner===this.ownerFilter);
+    const f=q?all.filter(a=>a.text.toLowerCase().includes(ql)||(a.owner||'').toLowerCase().includes(ql)||(a.noteTitle||'').toLowerCase().includes(ql)):all;
+    const open=f.filter(a=>!a.done), done=f.filter(a=>a.done);
+    const sec=(lbl,items,cls)=>items.length===0?'':
+      `<div class="sh">${lbl} <span style="opacity:.6">${items.length}</span></div>${items.map(a=>this.aiRow(a,false,cls)).join('')}`;
+    const list=document.getElementById('ai-list');if(!list)return;
+    list.innerHTML=`${sec('🔴 Overdue',open.filter(a=>a.due&&a.due<today),'overdue')}${sec('🟠 Due today',open.filter(a=>a.due===today),'today')}${sec('🟢 Upcoming',open.filter(a=>a.due&&a.due>today),'')  }${sec('⚪ No due date',open.filter(a=>!a.due),'') }${sec('✅ Done',done,'') }`
+      ||`<div class="empty"><span class="empty-icon">🔍</span><div class="empty-title">No matches</div></div>`;
+  },
+
+  toggleAi(noteId, aiId, cb){
+    const note=this.notes.find(n=>n.id===noteId); if(!note)return;
+    const ai=(note.ais||[]).find(a=>a.id===aiId); if(!ai)return;
+    ai.done=cb.checked; ai.closedAt=cb.checked?new Date().toISOString():null;
+    this.save(); setTimeout(()=>this.render(),280);
+  },
+
+  // ─── Todos ────────────────────────────────────────────
+  vTodos(){
     const today=new Date().toISOString().split('T')[0];
     const all=this.todos;
     const cats={
-      overdue:all.filter(t=>t.status!=='completed'&&t.dueDate&&t.dueDate<today),
-      today:all.filter(t=>t.status!=='completed'&&t.dueDate===today),
-      upcoming:all.filter(t=>t.status!=='completed'&&t.dueDate&&t.dueDate>today),
-      none:all.filter(t=>t.status!=='completed'&&!t.dueDate),
-      done:all.filter(t=>t.status==='completed'),
-      pending:all.filter(t=>t.status!=='completed')
+      overdue:all.filter(t=>t.status!=='done'&&t.due&&t.due<today),
+      today:all.filter(t=>t.status!=='done'&&t.due===today),
+      up:all.filter(t=>t.status!=='done'&&t.due&&t.due>today),
+      none:all.filter(t=>t.status!=='done'&&!t.due),
+      done:all.filter(t=>t.status==='done'),
+      pending:all.filter(t=>t.status!=='done')
     };
-    const sec=(label,items,cls='')=>items.length===0?'':
-      `<div class="section-title">${label} <span style="font-weight:400;opacity:.7">${items.length}</span></div>
-       <div>${items.map(t=>this.todoRowHtml(t,cls)).join('')}</div>`;
-
-    const filterLabels={overdue:'🔴 Overdue items',pending:'⏳ Pending todos'};
-    const activeBanner=this.todoFilter?`
-      <div style="display:flex;align-items:center;gap:.75rem;padding:.6rem 1rem;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:1rem;font-size:.85rem">
-        <span style="font-weight:600;color:var(--text)">${filterLabels[this.todoFilter]||''}</span>
-        <span style="color:var(--text2)">${cats[this.todoFilter]?.length||0} item${cats[this.todoFilter]?.length!==1?'s':''}</span>
-        <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="app.todoFilter='';app.render()">✕ Clear filter</button>
-      </div>`:'' ;
-
-    let listHtml='';
-    if(this.todoFilter==='overdue'){
-      listHtml=cats.overdue.length
-        ?sec('🔴 Overdue',cats.overdue,'overdue-row')
-        :`<div class="empty"><span class="empty-icon">🎉</span><div class="empty-title">No overdue items!</div></div>`;
-    } else if(this.todoFilter==='pending'){
-      listHtml=cats.pending.length
-        ?`${sec('🔴 Overdue',cats.overdue,'overdue-row')}${sec('🟠 Due today',cats.today,'today-row')}${sec('🟢 Upcoming',cats.upcoming)}${sec('⚪ No due date',cats.none)}`
-        :`<div class="empty"><span class="empty-icon">🎉</span><div class="empty-title">All caught up!</div></div>`;
-    } else {
-      listHtml=all.length===0
-        ?`<div class="empty"><span class="empty-icon">✅</span><div class="empty-title">No todos yet</div></div>`
-        :`${sec('🔴 Overdue',cats.overdue,'overdue-row')}${sec('🟠 Due today',cats.today,'today-row')}${sec('🟢 Upcoming',cats.upcoming)}${sec('⚪ No due date',cats.none)}${sec('✅ Completed',cats.done)}`;
-    }
-
+    const sec=(lbl,items,cls)=>items.length===0?'':
+      `<div class="sh">${lbl} <span style="opacity:.6">${items.length}</span></div>${items.map(t=>this.todoRow(t,cls)).join('')}`;
+    const banner=this.todoFilter?`
+      <div class="filter-banner"><span class="fw6">${this.todoFilter==='overdue'?'🔴 Overdue':'⏳ Pending'}</span>
+      <span class="muted">${cats[this.todoFilter]?.length||0} items</span>
+      <button class="btn btn-ghost btn-xs" style="margin-left:auto" onclick="app.todoFilter='';app.render()">✕ Clear</button></div>`:'';
+    let body='';
+    if(this.todoFilter==='overdue') body=cats.overdue.length?sec('🔴 Overdue',cats.overdue,'overdue'):`<div class="empty"><span class="empty-icon">🎉</span><div class="empty-title">No overdue todos!</div></div>`;
+    else if(this.todoFilter==='pending') body=cats.pending.length?`${sec('🔴 Overdue',cats.overdue,'overdue')}${sec('🟠 Due today',cats.today,'today')}${sec('🟢 Upcoming',cats.up,'')}${sec('⚪ No due date',cats.none,'')}`:`<div class="empty"><span class="empty-icon">🎉</span><div class="empty-title">All caught up!</div></div>`;
+    else body=all.length===0?`<div class="empty"><span class="empty-icon">✅</span><div class="empty-title">No todos yet</div></div>`:`${sec('🔴 Overdue',cats.overdue,'overdue')}${sec('🟠 Due today',cats.today,'today')}${sec('🟢 Upcoming',cats.up,'')}${sec('⚪ No due date',cats.none,'')}${sec('✅ Done',cats.done,'')}`;
     return `
+    <div class="page-title">Todos</div>
     <div class="filter-row">
-      <div class="search-bar" style="max-width:320px">
-        <span class="search-icon">🔍</span>
-        <input placeholder="Search todos…" value="${this.searchQ}" oninput="app.filterTodos(this.value)">
-      </div>
+      <div class="search-wrap"><span class="search-icon">🔍</span><input placeholder="Search todos…" oninput="app.searchTodo(this.value)"></div>
+      <button class="btn btn-primary btn-sm" onclick="app.todoForm()">+ Todo</button>
     </div>
-    ${activeBanner}
-    <div class="card" id="todo-list">${listHtml}</div>`;
+    ${banner}<div class="card" id="todo-list">${body}</div>`;
   },
 
-  filterTodos(q) {
-    this.searchQ=q;
-    const filtered=q?this.todos.filter(t=>t.title.toLowerCase().includes(q.toLowerCase())):this.todos;
-    const today=new Date().toISOString().split('T')[0];
-    const cats={
-      overdue:filtered.filter(t=>t.status!=='completed'&&t.dueDate&&t.dueDate<today),
-      today:filtered.filter(t=>t.status!=='completed'&&t.dueDate===today),
-      upcoming:filtered.filter(t=>t.status!=='completed'&&t.dueDate&&t.dueDate>today),
-      none:filtered.filter(t=>t.status!=='completed'&&!t.dueDate),
-      done:filtered.filter(t=>t.status==='completed')
-    };
-    const sec=(label,items,cls='')=>items.length===0?'':
-      `<div class="section-title">${label} <span style="font-weight:400;opacity:.7">${items.length}</span></div>
-       <div>${items.map(t=>this.todoRowHtml(t,cls)).join('')}</div>`;
-    const list=document.getElementById('todo-list');
-    if(list) list.innerHTML=
-      `${sec('🔴 Overdue',cats.overdue,'overdue-row')}${sec('🟠 Due today',cats.today,'today-row')}${sec('🟢 Upcoming',cats.upcoming)}${sec('⚪ No due date',cats.none)}${sec('✅ Completed',cats.done)}`||
-      `<div class="empty"><span class="empty-icon">🔍</span><div class="empty-title">No matches</div></div>`;
-  },
-
-  todoRowHtml(t,cls='') {
-    const priColors={high:'badge-red',medium:'badge-amber',low:'badge-green'};
-    const priDots={high:'dot-high',medium:'dot-medium',low:'dot-low'};
-    const due=t.dueDate?new Date(t.dueDate+'T12:00:00').toLocaleDateString('en',{month:'short',day:'numeric'}):'';
+  todoRow(t,cls){
+    const priD={high:'dot-high',medium:'dot-med',low:'dot-low'};
+    const priB={high:'badge-red',medium:'badge-amber',low:'badge-green'};
+    const due=t.due?new Date(t.due+'T12:00:00').toLocaleDateString('en',{month:'short',day:'numeric'}):'';
+    const sm=JSON.stringify(t).replace(/'/g,"\\'");
     return `
     <div class="todo-row ${cls}">
-      <input type="checkbox" class="todo-cb" ${t.status==='completed'?'checked':''} onchange="app.toggleTodo('${t.id}',this)">
-      <div class="todo-content">
-        <div class="todo-title${t.status==='completed'?' done':''}">${this.esc(t.title)}</div>
-        ${t.description?`<div class="todo-desc">${this.esc(t.description)}</div>`:''}
+      <input type="checkbox" class="todo-cb" ${t.status==='done'?'checked':''} onchange="app.toggleTodo('${t.id}',this)">
+      <div class="todo-body">
+        <div class="todo-title${t.status==='done'?' done':''}">${this.e(t.title)}</div>
+        ${t.desc?`<div class="todo-desc">${this.e(t.desc)}</div>`:''}
         <div class="todo-meta">
-          ${t.priority?`<span class="dot ${priDots[t.priority]||''}"></span><span class="badge ${priColors[t.priority]||'badge-gray'}">${t.priority}</span>`:''}
-          ${due?`<span class="text-xs text-muted">📅 ${due}</span>`:''}
+          ${t.priority?`<span class="dot ${priD[t.priority]}"></span><span class="badge ${priB[t.priority]||'badge-gray'}">${t.priority}</span>`:''}
+          ${due?`<span class="xs muted">📅 ${due}</span>`:''}
           ${t.status==='in-progress'?`<span class="badge badge-blue">in progress</span>`:''}
-          ${(t.tags||[]).map(tag=>`<span class="tag">#${tag}</span>`).join('')}
+          ${(t.tags||[]).map(tg=>`<span class="tag">#${tg}</span>`).join('')}
         </div>
       </div>
       <div class="todo-actions">
-        <button class="btn-icon edit" onclick='app.showTodoForm(${JSON.stringify(t).replace(/'/g,"\\'")})'title="Edit">✏️</button>
-        <button class="btn-icon danger" onclick='app.deleteTodo("${t.id}")' title="Delete">🗑️</button>
+        <button class="btn-icon edit" onclick='app.todoForm(${sm})' title="Edit">✏️</button>
+        <button class="btn-icon del" onclick='app.delTodo("${t.id}")' title="Delete">🗑️</button>
       </div>
     </div>`;
   },
 
-  // ─── CRUD ───
-  saveMeeting(data) {
-    const mtg={...data,id:data.id||'m_'+Date.now(),createdAt:data.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
-    if(data.id){const i=this.meetings.findIndex(m=>m.id===data.id);if(i>=0)this.meetings[i]=mtg;}
-    else this.meetings.unshift(mtg);
+  searchTodo(q){
+    const ql=q.toLowerCase(), today=new Date().toISOString().split('T')[0];
+    const f=q?this.todos.filter(t=>t.title.toLowerCase().includes(ql)):this.todos;
+    const cats={overdue:f.filter(t=>t.status!=='done'&&t.due&&t.due<today),today:f.filter(t=>t.status!=='done'&&t.due===today),up:f.filter(t=>t.status!=='done'&&t.due&&t.due>today),none:f.filter(t=>t.status!=='done'&&!t.due),done:f.filter(t=>t.status==='done')};
+    const sec=(l,items,cls)=>items.length===0?'':
+      `<div class="sh">${l} <span style="opacity:.6">${items.length}</span></div>${items.map(t=>this.todoRow(t,cls)).join('')}`;
+    const list=document.getElementById('todo-list');if(!list)return;
+    list.innerHTML=`${sec('🔴 Overdue',cats.overdue,'overdue')}${sec('🟠 Due today',cats.today,'today')}${sec('🟢 Upcoming',cats.up,'')}${sec('⚪ No due date',cats.none,'')}${sec('✅ Done',cats.done,'')}`
+      ||`<div class="empty"><span class="empty-icon">🔍</span><div class="empty-title">No matches</div></div>`;
+  },
+
+  // ─── People view ──────────────────────────────────────
+  vPeople(){
+    const all=this.allAis();
+    const owners=this.allOwners();
+    if(this.personView && owners.includes(this.personView)){
+      const o=this.personView;
+      const mine=all.filter(a=>a.owner===o);
+      const dn=mine.filter(a=>a.done);
+      const open=mine.filter(a=>!a.done);
+      const today=new Date().toISOString().split('T')[0];
+      const overdue=open.filter(a=>a.due&&a.due<today);
+      const pct=mine.length?Math.round(dn.length/mine.length*100):0;
+      const fc=pct===100?'fill-green':pct>=50?'fill-amber':'fill-red';
+      const sec=(lbl,items,cls)=>items.length===0?'':
+        `<div class="sh">${lbl} <span style="opacity:.6">${items.length}</span></div>${items.map(a=>this.aiRow(a,false,cls)).join('')}`;
+      return `
+      <div class="flex items-center gap-2 mb4">
+        <button class="btn btn-ghost btn-sm" onclick="app.personView=null;app.render()">← Back</button>
+        <div class="person-av" style="width:40px;height:40px;font-size:1rem">${o[0].toUpperCase()}</div>
+        <div><div class="fw7" style="font-size:1rem">${o}</div><div class="xs muted">${mine.length} total · ${dn.length} closed · ${open.length} open${overdue.length?` · <span style="color:var(--red)">${overdue.length} overdue</span>`:''}</div></div>
+      </div>
+      <div class="flex items-center gap-2 mb4">
+        <div class="progress-track"><div class="progress-fill ${fc}" style="width:${pct}%"></div></div>
+        <span class="xs muted">${pct}% closed</span>
+      </div>
+      <div class="card">
+        ${mine.length===0?`<div class="empty"><span class="empty-icon">✅</span><div class="empty-title">No actions for ${o}</div></div>`
+          :`${sec('🔴 Overdue',overdue,'overdue')}${sec('🟠 Due today',open.filter(a=>a.due===today),'today')}${sec('🟢 Upcoming',open.filter(a=>a.due&&a.due>today),'') }${sec('⚪ No due date',open.filter(a=>!a.due),'') }${sec('✅ Done',dn,'') }`}
+      </div>`;
+    }
+    if(owners.length===0) return `<div class="page-title">People</div><div class="empty card"><span class="empty-icon">👥</span><div class="empty-title">No people yet</div><div class="xs muted">Add owners to action items in your MOM</div></div>`;
+    const cards=owners.map(o=>{
+      const mine=all.filter(a=>a.owner===o);
+      const dn=mine.filter(a=>a.done).length;
+      const open=mine.filter(a=>!a.done).length;
+      const today=new Date().toISOString().split('T')[0];
+      const ov=mine.filter(a=>!a.done&&a.due&&a.due<today).length;
+      const pct=mine.length?Math.round(dn/mine.length*100):0;
+      const fc=pct===100?'fill-green':pct>=50?'fill-amber':'fill-red';
+      return `<div class="person-card" onclick="app.personView='${o}';app.render()">
+        <div class="flex items-center gap-3 mb3">
+          <div class="person-av">${o[0].toUpperCase()}</div>
+          <div><div class="fw6">${o}</div><div class="xs muted">${open} open · ${dn} closed${ov?` · <span style="color:var(--red)">${ov} overdue</span>`:''}</div></div>
+          <span class="xs muted" style="margin-left:auto">${pct}%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill ${fc}" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join('');
+    return `<div class="page-title">People</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem">${cards}</div>`;
+  },
+
+  // ─── CRUD ─────────────────────────────────────────────
+  saveMom(data){
+    const note={...data,id:data.id||'n_'+Date.now(),createdAt:data.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
+    if(data.id){const i=this.notes.findIndex(n=>n.id===data.id);if(i>=0)this.notes[i]=note;}
+    else this.notes.unshift(note);
     this.save();this.render();
   },
-  deleteMeeting(id) {
-    if(!confirm('Delete this meeting?'))return;
-    this.meetings=this.meetings.filter(m=>m.id!==id);
-    this.save();this.render();this.toast('Meeting deleted');
+  delMom(id){
+    if(!confirm('Delete this MOM and its action items?'))return;
+    this.notes=this.notes.filter(n=>n.id!==id);
+    this.save();this.render();this.toast('MOM deleted');
   },
-  saveTodo(data) {
-    const todo={...data,id:data.id||'t_'+Date.now(),createdAt:data.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
+  saveTodo2(data){
+    const todo={...data,id:data.id||'t_'+Date.now(),createdAt:data.createdAt||new Date().toISOString()};
     if(data.id){const i=this.todos.findIndex(t=>t.id===data.id);if(i>=0)this.todos[i]=todo;}
     else this.todos.push(todo);
     this.save();this.render();
   },
-  deleteTodo(id) {
+  delTodo(id){
     if(!confirm('Delete this todo?'))return;
     this.todos=this.todos.filter(t=>t.id!==id);
     this.save();this.render();this.toast('Todo deleted');
   },
-  toggleTodo(id,cb) {
-    const todo=this.todos.find(t=>t.id===id);
-    if(!todo)return;
-    todo.status=cb.checked?'completed':'not-started';
-    todo.completedAt=cb.checked?new Date().toISOString():null;
-    this.save();
-    setTimeout(()=>this.render(),300);
+  toggleTodo(id,cb){
+    const t=this.todos.find(t=>t.id===id);if(!t)return;
+    t.status=cb.checked?'done':'open';
+    this.save();setTimeout(()=>this.render(),280);
   },
-  exportData() {
-    const blob=new Blob([JSON.stringify({meetings:this.meetings,todos:this.todos,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download=`meeting-notes-${new Date().toISOString().split('T')[0]}.json`;a.click();
-    URL.revokeObjectURL(a.href);this.toast('Exported successfully');
+  exportData(){
+    const b=new Blob([JSON.stringify({notes:this.notes,todos:this.todos,at:new Date().toISOString()},null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);
+    a.download=`mom-todos-${new Date().toISOString().split('T')[0]}.json`;a.click();
+    URL.revokeObjectURL(a.href);this.toast('Exported');
   },
-  importData(e) {
+  importData(e){
     const file=e.target.files[0];if(!file)return;
     const r=new FileReader();
-    r.onload=ev=>{
-      try{
-        const data=JSON.parse(ev.target.result);
-        if(confirm('Replace current data with imported file?')){
-          this.meetings=data.meetings||[];this.todos=data.todos||[];
-          this.save();this.render();this.toast('Imported successfully');
-        }
-      }catch{this.toast('Import failed — check file format');}
-    };r.readAsText(file);
+    r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(confirm('Replace current data?')){this.notes=d.notes||[];this.todos=d.todos||[];this.save();this.render();this.toast('Imported');}}catch{this.toast('Import failed');}};
+    r.readAsText(file);
   },
 
-  // ─── Modals ───
-  modal(html) {
-    const ov=document.createElement('div');
-    ov.className='modal-overlay';
-    ov.innerHTML=`<div class="modal">${html}</div>`;
+  // ─── Modals ───────────────────────────────────────────
+  modal(html,size){
+    const ov=document.createElement('div');ov.className='overlay';
+    ov.innerHTML=`<div class="modal${size?' '+size:''}">${html}</div>`;
     ov.addEventListener('click',e=>{if(e.target===ov)ov.remove();});
     document.body.appendChild(ov);
-    return ov;
   },
-  closeModal() { document.querySelector('.modal-overlay')?.remove(); },
+  closeModal(){document.querySelector('.overlay')?.remove();},
 
-  showMeetingDetail(m) {
-    const typeColors={'1-1':'badge-blue','team':'badge-green','stakeholder':'badge-purple','design-review':'badge-amber','other':'badge-gray'};
-    const d=new Date(m.date+'T12:00:00').toLocaleDateString('en',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  // ─── Quick Capture ────────────────────────────────────
+  quickCapture(){
     this.modal(`
-      <div class="modal-header">
-        <h2>${this.esc(m.title)}</h2>
-        <button class="btn-icon" onclick="app.closeModal()">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="detail-badge-row">
-          <span class="badge ${typeColors[m.type]||'badge-gray'}">${m.type}</span>
-          <span class="text-sm text-muted">📅 ${d}</span>
-          ${m.time?`<span class="text-sm text-muted">🕐 ${m.time}</span>`:''}
+      <div class="mhead"><h2>⚡ Quick capture</h2><button class="btn-icon" onclick="app.closeModal()">✕</button></div>
+      <div class="mbody">
+        <div class="form-row">
+          <label class="lbl">Meeting title *</label>
+          <input type="text" id="qc-title" placeholder="e.g., RTB Daily Syncup">
         </div>
-        ${m.attendees?.length?`
-          <div class="mb-4">
-            <div class="text-xs text-muted mb-1" style="font-weight:600;text-transform:uppercase;letter-spacing:.05em">Attendees</div>
-            <div class="flex gap-2" style="flex-wrap:wrap">
-              ${m.attendees.map(a=>`<span class="attendee-chip"><span class="attendee-av">${a[0].toUpperCase()}</span>${a}</span>`).join('')}
-            </div>
-          </div>
-        `:''}
-        ${m.tags?.length?`
-          <div class="mb-4">
-            <div class="text-xs text-muted mb-1" style="font-weight:600;text-transform:uppercase;letter-spacing:.05em">Tags</div>
-            <div class="flex gap-2" style="flex-wrap:wrap">${m.tags.map(t=>`<span class="tag">#${t}</span>`).join('')}</div>
-          </div>
-        `:''}
-        ${m.notes?`
-          <div class="mb-4">
-            <div class="text-xs text-muted mb-1" style="font-weight:600;text-transform:uppercase;letter-spacing:.05em">Notes</div>
-            <div class="notes-content">${this.esc(m.notes)}</div>
-          </div>
-        `:''}
+        <div class="form-row">
+          <label class="lbl">Date</label>
+          <input type="date" id="qc-date" value="${new Date().toISOString().split('T')[0]}" style="width:160px">
+        </div>
+        <div class="form-row">
+          <label class="lbl">Notes & Action Items</label>
+          <textarea class="qc-area" id="qc-body" rows="10" placeholder="Just write freely…&#10;&#10;For action items, start a line with [ ] and add @owner:&#10;&#10;[ ] Follow up on RCA @Luqman&#10;[ ] Send handoff doc @Abhishek due:2026-04-02&#10;[ ] Review Q2 plan @Tavi"></textarea>
+          <div class="qc-hint">Lines starting with <code>[ ]</code> become action items. Add <code>@Name</code> for owner and <code>due:YYYY-MM-DD</code> for due date.</div>
+        </div>
       </div>
-      <div class="modal-footer">
-        <button class="btn btn-ghost" onclick="app.deleteMeeting('${m.id}');app.closeModal()" style="color:var(--red)">Delete</button>
+      <div class="mfoot">
+        <button class="btn btn-ghost" onclick="app.closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="app.submitQC()">Save MOM</button>
+      </div>
+    `,'modal-wide');
+    setTimeout(()=>document.getElementById('qc-title')?.focus(),80);
+  },
+
+  submitQC(){
+    const title=document.getElementById('qc-title')?.value.trim();
+    const date=document.getElementById('qc-date')?.value;
+    const body=document.getElementById('qc-body')?.value||'';
+    if(!title){this.toast('Please enter a meeting title');return;}
+    const lines=body.split('\n');
+    const ais=[], noteLines=[];
+    lines.forEach(line=>{
+      const aiMatch=line.match(/^\[\s*\]\s*(.+)/);
+      if(aiMatch){
+        let text=aiMatch[1].trim();
+        let owner='', due='';
+        const ownerM=text.match(/@(\w+)/);
+        if(ownerM){owner=ownerM[1];text=text.replace(ownerM[0],'').trim();}
+        const dueM=text.match(/due:(\d{4}-\d{2}-\d{2})/);
+        if(dueM){due=dueM[1];text=text.replace(dueM[0],'').trim();}
+        ais.push({id:'a_'+Date.now()+'_'+Math.random().toString(36).slice(2),text,owner,due,done:false});
+      } else noteLines.push(line);
+    });
+    const notes=noteLines.join('\n').trim();
+    this.saveMom({title,date,notes,ais,attendees:[],tags:[],id:'',createdAt:''});
+    this.closeModal();
+    this.toast(`MOM saved${ais.length?' with '+ais.length+' action item'+(ais.length>1?'s':''):''}`);
+  },
+
+  // ─── MOM detail modal ─────────────────────────────────
+  momDetail(n){
+    const d=new Date(n.date+'T12:00:00').toLocaleDateString('en',{weekday:'short',year:'numeric',month:'long',day:'numeric'});
+    const ais=n.ais||[], dn=ais.filter(a=>a.done).length;
+    const pct=ais.length?Math.round(dn/ais.length*100):null;
+    const fc=pct===100?'fill-green':pct>=50?'fill-amber':'fill-red';
+    this.modal(`
+      <div class="mhead"><h2>${this.e(n.title)}</h2><button class="btn-icon" onclick="app.closeModal()">✕</button></div>
+      <div class="mbody">
+        <div class="xs muted mb3">📅 ${d}</div>
+        ${(n.attendees||[]).length?`<div class="mb3"><div class="detail-label">Attendees</div><div class="flex gap-2" style="flex-wrap:wrap">${n.attendees.map(a=>`<span class="attendee-chip"><span class="av-blue">${a[0].toUpperCase()}</span>${a}</span>`).join('')}</div></div>`:''}
+        ${n.notes?`<div class="mb3"><div class="detail-label">Notes</div><div class="notes-box">${this.e(n.notes)}</div></div>`:''}
+        ${ais.length?`
+        <div class="mb3">
+          <div class="jbet mb2">
+            <div class="detail-label" style="margin:0">Action Items</div>
+            <span class="xs muted">${dn}/${ais.length} closed${pct!==null?' · '+pct+'%':''}</span>
+          </div>
+          ${pct!==null?`<div class="flex items-center gap-2 mb3"><div class="progress-track"><div class="progress-fill ${fc}" style="width:${pct}%"></div></div><span class="xs muted">${pct}%</span></div>`:''}
+          <div>${ais.map(a=>`
+            <div class="ai-row">
+              <input type="checkbox" class="ai-cb" ${a.done?'checked':''} onchange="app.toggleAi('${n.id}','${a.id}',this)">
+              <div class="ai-body">
+                <div class="ai-text${a.done?' done':''}">${this.e(a.text)}</div>
+                <div class="ai-meta">
+                  ${a.owner?`<span class="owner-chip"><span class="owner-av">${a.owner[0].toUpperCase()}</span>${a.owner}</span>`:''}
+                  ${a.due?`<span class="xs muted">📅 ${new Date(a.due+'T12:00:00').toLocaleDateString('en',{month:'short',day:'numeric'})}</span>`:''}
+                  ${a.done&&a.closedAt?`<span class="badge badge-green">closed ${new Date(a.closedAt).toLocaleDateString('en',{month:'short',day:'numeric'})}</span>`:''}
+                </div>
+              </div>
+            </div>`).join('')}</div>
+        </div>`:''}
+        ${(n.tags||[]).length?`<div><div class="detail-label">Tags</div><div class="flex gap-2" style="flex-wrap:wrap">${n.tags.map(t=>`<span class="tag">#${t}</span>`).join('')}</div></div>`:''}
+      </div>
+      <div class="mfoot">
+        <button class="btn btn-ghost" onclick="app.delMom('${n.id}');app.closeModal()" style="color:var(--red)">Delete</button>
         <div style="flex:1"></div>
         <button class="btn btn-ghost" onclick="app.closeModal()">Close</button>
-        <button class="btn btn-primary" onclick='app.closeModal();app.showMeetingForm(${JSON.stringify(m).replace(/'/g,"\\'")})'> ✏️ Edit</button>
+        <button class="btn btn-primary" onclick='app.closeModal();app.editMom(${JSON.stringify(n).replace(/'/g,"\\'")})'> ✏️ Edit</button>
       </div>
-    `);
+    `,'modal-wide');
   },
 
-  showMeetingForm(meeting=null) {
+  // ─── Full MOM form (for editing) ──────────────────────
+  editMom(note){
     const today=new Date().toISOString().split('T')[0];
-    this.currentAttendees=meeting?.attendees?[...meeting.attendees]:[];
-    this.currentTags=meeting?.tags?[...meeting.tags]:[];
+    this._attendees=note?.attendees?[...note.attendees]:[];
+    this._tags=note?.tags?[...note.tags]:[];
+    this._ais=note?.ais?JSON.parse(JSON.stringify(note.ais)):[];
     this.modal(`
-      <div class="modal-header">
-        <h2>${meeting?'Edit meeting':'New meeting'}</h2>
-        <button class="btn-icon" onclick="app.closeModal()">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="form-group">
+      <div class="mhead"><h2>Edit MOM</h2><button class="btn-icon" onclick="app.closeModal()">✕</button></div>
+      <div class="mbody">
+        <div class="form-row">
           <label class="lbl">Title *</label>
-          <input id="mf-title" value="${this.esc(meeting?.title||'')}" placeholder="e.g., Weekly 1-1 with Prasanna">
+          <input type="text" id="ef-title" value="${this.e(note?.title||'')}">
         </div>
-        <div class="grid-3">
-          <div class="form-group">
-            <label class="lbl">Type</label>
-            <select id="mf-type">
-              ${['1-1','team','stakeholder','design-review','other'].map(t=>`<option value="${t}"${meeting?.type===t?' selected':''}>${t}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="lbl">Date *</label>
-            <input type="date" id="mf-date" value="${meeting?.date||today}">
-          </div>
-          <div class="form-group">
-            <label class="lbl">Time</label>
-            <input type="time" id="mf-time" value="${meeting?.time||''}">
+        <div class="grid-2">
+          <div class="form-row"><label class="lbl">Date *</label><input type="date" id="ef-date" value="${note?.date||today}"></div>
+          <div class="form-row">
+            <label class="lbl">Attendees</label>
+            <div class="flex gap-2"><input type="text" id="ef-att" placeholder="Name + Enter" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addAtt()}"><button class="btn btn-ghost btn-sm" onclick="app.addAtt()">+</button></div>
           </div>
         </div>
-        <div class="form-group">
-          <label class="lbl">Attendees</label>
-          <div class="flex gap-2 mb-1">
-            <input id="mf-attendee" placeholder="Name, then press Enter" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addAttendee()}">
-            <button class="btn btn-ghost btn-sm" onclick="app.addAttendee()">Add</button>
+        <div id="att-list" class="flex gap-2 mb3" style="flex-wrap:wrap;min-height:0"></div>
+        <div class="form-row"><label class="lbl">Notes</label><textarea id="ef-notes" rows="6">${this.e(note?.notes||'')}</textarea></div>
+        <div class="form-row">
+          <label class="lbl">Action Items</label>
+          <div class="ai-builder">
+            <div class="ai-builder-inputs">
+              <input type="text" id="ei-text" placeholder="Action item" style="flex:2" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addAiItem()}">
+              <input type="text" id="ei-owner" placeholder="Owner" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addAiItem()}">
+              <input type="date" id="ei-due" style="flex:1">
+              <button class="btn btn-ghost btn-sm" onclick="app.addAiItem()">+</button>
+            </div>
+            <div id="ai-item-list"></div>
           </div>
-          <div class="flex gap-2" id="attendee-list" style="flex-wrap:wrap;min-height:24px"></div>
         </div>
-        <div class="form-group">
+        <div class="form-row">
           <label class="lbl">Tags</label>
-          <div class="flex gap-2 mb-1">
-            <input id="mf-tag" placeholder="Tag, then press Enter" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addTag()}">
-            <button class="btn btn-ghost btn-sm" onclick="app.addTag()">Add</button>
-          </div>
-          <div class="flex gap-2" id="tag-list" style="flex-wrap:wrap;min-height:24px"></div>
+          <div class="flex gap-2"><input type="text" id="ef-tag" placeholder="Tag + Enter" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addTag()}"><button class="btn btn-ghost btn-sm" onclick="app.addTag()">+</button></div>
+          <div id="tag-list" class="flex gap-2 mt2" style="flex-wrap:wrap;min-height:0"></div>
         </div>
-        <div class="form-group">
-          <label class="lbl">Notes</label>
-          <textarea id="mf-notes" rows="7" placeholder="Key discussion points, decisions, follow-ups…">${this.esc(meeting?.notes||'')}</textarea>
-        </div>
-        <input type="hidden" id="mf-id" value="${meeting?.id||''}">
-        <input type="hidden" id="mf-created" value="${meeting?.createdAt||''}">
+        <input type="hidden" id="ef-id" value="${note?.id||''}">
+        <input type="hidden" id="ef-created" value="${note?.createdAt||''}">
       </div>
-      <div class="modal-footer">
+      <div class="mfoot">
         <button class="btn btn-ghost" onclick="app.closeModal()">Cancel</button>
-        <button class="btn btn-primary" onclick="app.submitMeeting()">${meeting?'Update':'Save'} meeting</button>
+        <button class="btn btn-primary" onclick="app.submitEdit()">Update MOM</button>
       </div>
-    `);
-    this.updateAttendeesDisplay();this.updateTagsDisplay();
+    `,'modal-wide');
+    this.refreshAttList();this.refreshTagList();this.refreshAiItemList();
   },
 
-  addAttendee() {
-    const inp=document.getElementById('mf-attendee');
-    if(inp?.value.trim()){this.currentAttendees.push(inp.value.trim());inp.value='';this.updateAttendeesDisplay();}
+  addAtt(){const i=document.getElementById('ef-att');if(i?.value.trim()){this._attendees.push(i.value.trim());i.value='';this.refreshAttList();}},
+  removeAtt(i){this._attendees.splice(i,1);this.refreshAttList();},
+  refreshAttList(){const c=document.getElementById('att-list');if(!c)return;c.innerHTML=this._attendees.map((a,i)=>`<span class="tag">${a}<button onclick="app.removeAtt(${i})">✕</button></span>`).join('');},
+  addTag(){const i=document.getElementById('ef-tag');if(i?.value.trim()){this._tags.push(i.value.trim());i.value='';this.refreshTagList();}},
+  removeTag2(i){this._tags.splice(i,1);this.refreshTagList();},
+  refreshTagList(){const c=document.getElementById('tag-list');if(!c)return;c.innerHTML=this._tags.map((t,i)=>`<span class="tag">#${t}<button onclick="app.removeTag2(${i})">✕</button></span>`).join('');},
+  addAiItem(){
+    const txt=document.getElementById('ei-text')?.value.trim();
+    const own=document.getElementById('ei-owner')?.value.trim();
+    const due=document.getElementById('ei-due')?.value;
+    if(!txt)return;
+    this._ais.push({id:'a_'+Date.now()+'_'+Math.random().toString(36).slice(2),text:txt,owner:own||'',due:due||'',done:false});
+    ['ei-text','ei-owner','ei-due'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+    this.refreshAiItemList();
   },
-  removeAttendee(i){this.currentAttendees.splice(i,1);this.updateAttendeesDisplay();},
-  updateAttendeesDisplay() {
-    const c=document.getElementById('attendee-list');if(!c)return;
-    c.innerHTML=this.currentAttendees.map((a,i)=>`<span class="tag">${a}<button onclick="app.removeAttendee(${i})">✕</button></span>`).join('');
+  removeAiItem(i){this._ais.splice(i,1);this.refreshAiItemList();},
+  refreshAiItemList(){
+    const c=document.getElementById('ai-item-list');if(!c)return;
+    if(!this._ais.length){c.innerHTML=`<div class="xs muted" style="padding:.2rem 0">No action items yet</div>`;return;}
+    c.innerHTML=this._ais.map((a,i)=>`<div class="built-ai-item"><span style="flex:1">${this.e(a.text)}</span>${a.owner?`<span class="owner">${a.owner}</span>`:''}${a.due?`<span class="xs muted">📅 ${new Date(a.due+'T12:00:00').toLocaleDateString('en',{month:'short',day:'numeric'})}</span>`:''}<button onclick="app.removeAiItem(${i})">✕</button></div>`).join('');
   },
-  addTag() {
-    const inp=document.getElementById('mf-tag');
-    if(inp?.value.trim()){this.currentTags.push(inp.value.trim());inp.value='';this.updateTagsDisplay();}
-  },
-  removeTag(i){this.currentTags.splice(i,1);this.updateTagsDisplay();},
-  updateTagsDisplay() {
-    const c=document.getElementById('tag-list');if(!c)return;
-    c.innerHTML=this.currentTags.map((t,i)=>`<span class="tag">#${t}<button onclick="app.removeTag(${i})">✕</button></span>`).join('');
-  },
-  submitMeeting() {
-    const title=document.getElementById('mf-title')?.value.trim();
-    const date=document.getElementById('mf-date')?.value;
+  submitEdit(){
+    const title=document.getElementById('ef-title')?.value.trim();
+    const date=document.getElementById('ef-date')?.value;
     if(!title||!date){this.toast('Please fill required fields');return;}
-    this.saveMeeting({
-      id:document.getElementById('mf-id')?.value||'',
-      createdAt:document.getElementById('mf-created')?.value||'',
-      title,date,
-      type:document.getElementById('mf-type')?.value,
-      time:document.getElementById('mf-time')?.value,
-      notes:document.getElementById('mf-notes')?.value,
-      attendees:this.currentAttendees,tags:this.currentTags
-    });
-    this.closeModal();this.toast(document.getElementById('mf-id')?.value?'Meeting updated':'Meeting saved');
+    this.saveMom({id:document.getElementById('ef-id')?.value||'',createdAt:document.getElementById('ef-created')?.value||'',title,date,notes:document.getElementById('ef-notes')?.value||'',attendees:[...this._attendees],tags:[...this._tags],ais:JSON.parse(JSON.stringify(this._ais))});
+    this.closeModal();this.toast('MOM updated');
   },
 
-  showTodoForm(todo=null) {
-    this.currentTodoTags=todo?.tags?[...todo.tags]:[];
+  // ─── Todo form ────────────────────────────────────────
+  todoForm(todo){
+    this._ttags=todo?.tags?[...todo.tags]:[];
     this.modal(`
-      <div class="modal-header">
-        <h2>${todo?'Edit todo':'New todo'}</h2>
-        <button class="btn-icon" onclick="app.closeModal()">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="form-group">
-          <label class="lbl">Title *</label>
-          <input id="tf-title" value="${this.esc(todo?.title||'')}" placeholder="What needs to be done?">
-        </div>
-        <div class="form-group">
-          <label class="lbl">Description</label>
-          <textarea id="tf-desc" rows="2" placeholder="Additional details…">${this.esc(todo?.description||'')}</textarea>
-        </div>
+      <div class="mhead"><h2>${todo?'Edit todo':'New todo'}</h2><button class="btn-icon" onclick="app.closeModal()">✕</button></div>
+      <div class="mbody">
+        <div class="form-row"><label class="lbl">Title *</label><input type="text" id="tf-title" value="${this.e(todo?.title||'')}" placeholder="What needs to be done?"></div>
+        <div class="form-row"><label class="lbl">Description</label><textarea id="tf-desc" rows="2" placeholder="More context…">${this.e(todo?.desc||'')}</textarea></div>
         <div class="grid-3">
-          <div class="form-group">
-            <label class="lbl">Priority</label>
-            <select id="tf-priority">
-              ${['high','medium','low'].map(p=>`<option value="${p}"${todo?.priority===p?' selected':''}>${p}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="lbl">Due date</label>
-            <input type="date" id="tf-due" value="${todo?.dueDate||''}">
-          </div>
-          <div class="form-group">
-            <label class="lbl">Status</label>
-            <select id="tf-status">
-              ${['not-started','in-progress','completed'].map(s=>`<option value="${s}"${todo?.status===s?' selected':''}>${s}</option>`).join('')}
-            </select>
-          </div>
+          <div class="form-row"><label class="lbl">Priority</label><select id="tf-pri">${['high','medium','low'].map(p=>`<option value="${p}"${todo?.priority===p?' selected':''}>${p}</option>`).join('')}</select></div>
+          <div class="form-row"><label class="lbl">Due date</label><input type="date" id="tf-due" value="${todo?.due||''}"></div>
+          <div class="form-row"><label class="lbl">Status</label><select id="tf-st">${['open','in-progress','done'].map(s=>`<option value="${s}"${todo?.status===s?' selected':''}>${s}</option>`).join('')}</select></div>
         </div>
-        <div class="form-group">
+        <div class="form-row">
           <label class="lbl">Tags</label>
-          <div class="flex gap-2 mb-1">
-            <input id="tf-tag" placeholder="Tag, then Enter" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addTodoTag()}">
-            <button class="btn btn-ghost btn-sm" onclick="app.addTodoTag()">Add</button>
-          </div>
-          <div class="flex gap-2" id="todo-tag-list" style="flex-wrap:wrap;min-height:24px"></div>
+          <div class="flex gap-2"><input type="text" id="tf-tag" placeholder="Tag + Enter" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addTTag()}"><button class="btn btn-ghost btn-sm" onclick="app.addTTag()">+</button></div>
+          <div id="ttag-list" class="flex gap-2 mt2" style="flex-wrap:wrap;min-height:0"></div>
         </div>
         <input type="hidden" id="tf-id" value="${todo?.id||''}">
         <input type="hidden" id="tf-created" value="${todo?.createdAt||''}">
       </div>
-      <div class="modal-footer">
+      <div class="mfoot">
         <button class="btn btn-ghost" onclick="app.closeModal()">Cancel</button>
-        <button class="btn btn-primary" onclick="app.submitTodo()">${todo?'Update':'Save'} todo</button>
+        <button class="btn btn-primary" onclick="app.submitTodo2()">${todo?'Update':'Save'} todo</button>
       </div>
     `);
-    this.updateTodoTagsDisplay();
+    this.refreshTTagList();
   },
-  addTodoTag(){const inp=document.getElementById('tf-tag');if(inp?.value.trim()){this.currentTodoTags.push(inp.value.trim());inp.value='';this.updateTodoTagsDisplay();}},
-  removeTodoTag(i){this.currentTodoTags.splice(i,1);this.updateTodoTagsDisplay();},
-  updateTodoTagsDisplay(){const c=document.getElementById('todo-tag-list');if(!c)return;c.innerHTML=this.currentTodoTags.map((t,i)=>`<span class="tag">#${t}<button onclick="app.removeTodoTag(${i})">✕</button></span>`).join('');},
-  submitTodo() {
+  addTTag(){const i=document.getElementById('tf-tag');if(i?.value.trim()){this._ttags.push(i.value.trim());i.value='';this.refreshTTagList();}},
+  removeTTag(i){this._ttags.splice(i,1);this.refreshTTagList();},
+  refreshTTagList(){const c=document.getElementById('ttag-list');if(!c)return;c.innerHTML=this._ttags.map((t,i)=>`<span class="tag">#${t}<button onclick="app.removeTTag(${i})">✕</button></span>`).join('');},
+  submitTodo2(){
     const title=document.getElementById('tf-title')?.value.trim();
     if(!title){this.toast('Please enter a title');return;}
-    this.saveTodo({
-      id:document.getElementById('tf-id')?.value||'',
-      createdAt:document.getElementById('tf-created')?.value||'',
-      title,
-      description:document.getElementById('tf-desc')?.value,
-      priority:document.getElementById('tf-priority')?.value,
-      dueDate:document.getElementById('tf-due')?.value,
-      status:document.getElementById('tf-status')?.value,
-      tags:this.currentTodoTags
-    });
+    this.saveTodo2({id:document.getElementById('tf-id')?.value||'',createdAt:document.getElementById('tf-created')?.value||'',title,desc:document.getElementById('tf-desc')?.value||'',priority:document.getElementById('tf-pri')?.value,due:document.getElementById('tf-due')?.value,status:document.getElementById('tf-st')?.value,tags:[...this._ttags]});
     this.closeModal();this.toast(document.getElementById('tf-id')?.value?'Todo updated':'Todo saved');
   },
 
-  esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  e(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 };
-
 document.addEventListener('DOMContentLoaded',()=>app.init());
 </script>
 </body>
