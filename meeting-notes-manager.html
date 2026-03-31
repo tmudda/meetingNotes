@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meeting Notes & Todo Manager</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f8f9fa;--surface:#fff;--surface2:#f3f4f6;--border:#e5e7eb;--border2:#d1d5db;
+  --text:#111827;--text2:#6b7280;--text3:#9ca3af;
+  --blue:#2563eb;--blue-bg:#eff6ff;--blue-light:#dbeafe;--blue-text:#1e40af;
+  --green:#16a34a;--green-bg:#f0fdf4;--green-light:#dcfce7;--green-text:#15803d;
+  --red:#dc2626;--red-bg:#fef2f2;--red-light:#fee2e2;--red-text:#b91c1c;
+  --amber:#d97706;--amber-bg:#fffbeb;--amber-light:#fef3c7;--amber-text:#92400e;
+  --purple:#7c3aed;--purple-bg:#f5f3ff;--purple-light:#ede9fe;--purple-text:#5b21b6;
+  --orange:#ea580c;--orange-text:#9a3412;
+  --radius:8px;--radius-lg:12px;--shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+  --shadow-lg:0 4px 16px rgba(0,0,0,.1),0 2px 6px rgba(0,0,0,.06);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0f172a;--surface:#1e293b;--surface2:#273449;--border:#334155;--border2:#475569;
+    --text:#f1f5f9;--text2:#94a3b8;--text3:#64748b;
+    --blue:#3b82f6;--blue-bg:#1e3a5f;--blue-light:#1e3a5f;--blue-text:#93c5fd;
+    --green:#22c55e;--green-bg:#14432a;--green-light:#14432a;--green-text:#86efac;
+    --red:#f87171;--red-bg:#450a0a;--red-light:#450a0a;--red-text:#fca5a5;
+    --amber:#fbbf24;--amber-bg:#451a03;--amber-light:#451a03;--amber-text:#fde68a;
+    --purple:#a78bfa;--purple-bg:#2e1065;--purple-light:#2e1065;--purple-text:#c4b5fd;
+    --orange:#fb923c;--orange-text:#fed7aa;
+    --shadow:0 1px 3px rgba(0,0,0,.3);--shadow-lg:0 4px 16px rgba(0,0,0,.4);
+  }
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+/* Layout */
+.header{background:linear-gradient(135deg,#1e40af,#2563eb,#3b82f6);color:#fff;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.header-left h1{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+.header-left p{font-size:.8rem;opacity:.75;margin-top:2px}
+.header-right{display:flex;gap:.5rem;flex-wrap:wrap}
+.container{max-width:1200px;margin:0 auto;padding:1.5rem}
+.nav{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:var(--shadow)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:.5rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.nav-tabs{display:flex;gap:2px}
+.tab{padding:.5rem 1rem;border-radius:var(--radius);border:none;background:none;color:var(--text2);font-size:.875rem;font-weight:500;cursor:pointer;transition:.15s all;display:flex;align-items:center;gap:6px}
+.tab:hover{background:var(--surface2);color:var(--text)}
+.tab.active{background:var(--blue-bg);color:var(--blue)}
+.tab-count{background:var(--surface2);color:var(--text2);padding:1px 7px;border-radius:12px;font-size:.7rem;font-weight:600}
+.tab.active .tab-count{background:var(--blue-light);color:var(--blue-text)}
+.nav-actions{display:flex;gap:.5rem}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:.45rem .9rem;border-radius:var(--radius);font-size:.8125rem;font-weight:500;cursor:pointer;border:none;transition:.15s all;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#1d4ed8}
+.btn-success{background:var(--green);color:#fff}.btn-success:hover{background:#15803d}
+.btn-ghost{background:none;border:1px solid var(--border2);color:var(--text)}.btn-ghost:hover{background:var(--surface2)}
+.btn-icon{padding:.4rem;border-radius:6px;background:none;border:none;cursor:pointer;color:var(--text2);display:inline-flex;align-items:center;transition:.15s all}
+.btn-icon:hover{background:var(--surface2);color:var(--text)}
+.btn-icon.danger:hover{background:var(--red-bg);color:var(--red)}
+.btn-icon.edit:hover{background:var(--blue-bg);color:var(--blue)}
+.btn-sm{padding:.3rem .65rem;font-size:.75rem}
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+.card-hover{transition:.15s all}.card-hover:hover{box-shadow:var(--shadow-lg);border-color:var(--border2)}
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem}
+@media(max-width:640px){.stats-grid{grid-template-columns:1fr}}
+.stat-card{background:var(--surface);border-radius:var(--radius-lg);padding:1.25rem;border:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem}
+.stat-card.blue{border-left:3px solid var(--blue)}
+.stat-card.purple{border-left:3px solid var(--purple)}
+.stat-card.red{border-left:3px solid var(--red)}
+.stat-num{font-size:2rem;font-weight:700;line-height:1;color:var(--text)}
+.stat-label{font-size:.75rem;color:var(--text2);margin-top:4px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.stat-icon{font-size:1.75rem;opacity:.6}
+/* Forms */
+.form-group{margin-bottom:1rem}
+label.lbl{display:block;font-size:.8rem;font-weight:600;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+input,textarea,select{width:100%;padding:.55rem .75rem;border:1px solid var(--border2);border-radius:var(--radius);font-size:.875rem;font-family:inherit;background:var(--surface);color:var(--text);transition:.15s border-color}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+textarea{resize:vertical;min-height:100px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+@media(max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr}}
+/* Search */
+.search-bar{position:relative;flex:1;max-width:280px}
+.search-bar input{padding:.45rem .75rem .45rem 2rem;width:100%}
+.search-icon{position:absolute;left:.6rem;top:50%;transform:translateY(-50%);color:var(--text3);pointer-events:none;font-size:.85rem}
+/* Tags/Badges */
+.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:12px;font-size:.7rem;font-weight:600;letter-spacing:.02em}
+.badge-blue{background:var(--blue-light);color:var(--blue-text)}
+.badge-green{background:var(--green-light);color:var(--green-text)}
+.badge-red{background:var(--red-light);color:var(--red-text)}
+.badge-amber{background:var(--amber-light);color:var(--amber-text)}
+.badge-purple{background:var(--purple-light);color:var(--purple-text)}
+.badge-gray{background:var(--surface2);color:var(--text2)}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;background:var(--surface2);color:var(--text2);border-radius:12px;font-size:.75rem;border:1px solid var(--border)}
+.tag button{background:none;border:none;cursor:pointer;color:var(--text3);padding:0;line-height:1;font-size:.8rem;display:flex;align-items:center}
+.tag button:hover{color:var(--red)}
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:200;animation:fadeIn .15s ease}
+.modal{background:var(--surface);border-radius:var(--radius-lg);width:100%;max-width:580px;max-height:92vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:slideUp .2s ease}
+.modal-header{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--surface);z-index:1}
+.modal-header h2{font-size:1.1rem;font-weight:700}
+.modal-body{padding:1.5rem}
+.modal-footer{padding:1rem 1.5rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:.75rem;position:sticky;bottom:0;background:var(--surface)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+/* Meeting list items */
+.meeting-row{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;gap:1rem;align-items:flex-start;cursor:pointer;transition:.12s background}
+.meeting-row:last-child{border-bottom:none}
+.meeting-row:hover{background:var(--surface2)}
+.meeting-date-col{min-width:48px;text-align:center;background:var(--surface2);border-radius:var(--radius);padding:.35rem .5rem;line-height:1.2}
+.meeting-date-day{font-size:1.25rem;font-weight:700;color:var(--text)}
+.meeting-date-mon{font-size:.65rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);font-weight:600}
+.meeting-info{flex:1;min-width:0}
+.meeting-title{font-weight:600;color:var(--text);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meeting-meta{display:flex;gap:.75rem;margin-top:4px;flex-wrap:wrap}
+.meeting-actions{display:flex;gap:2px;opacity:0;transition:.12s opacity}
+.meeting-row:hover .meeting-actions{opacity:1}
+/* Todo items */
+.todo-row{padding:.875rem 1.25rem;border-bottom:1px solid var(--border);display:flex;gap:.875rem;align-items:flex-start;transition:.12s background}
+.todo-row:last-child{border-bottom:none}
+.todo-row:hover{background:var(--surface2)}
+.todo-cb{width:17px;height:17px;cursor:pointer;flex-shrink:0;margin-top:2px;accent-color:var(--blue)}
+.todo-content{flex:1;min-width:0}
+.todo-title{font-weight:500;color:var(--text);font-size:.875rem}
+.todo-title.done{text-decoration:line-through;color:var(--text3)}
+.todo-desc{font-size:.8rem;color:var(--text2);margin-top:3px}
+.todo-meta{display:flex;gap:.5rem;margin-top:6px;align-items:center;flex-wrap:wrap}
+.todo-actions{display:flex;gap:2px;opacity:0;transition:.12s opacity}
+.todo-row:hover .todo-actions{opacity:1}
+/* Section headers */
+.section-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);padding:.5rem 1.25rem;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.5rem}
+/* Priority dots */
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-high{background:var(--red)}
+.dot-medium{background:var(--amber)}
+.dot-low{background:var(--green)}
+/* Empty state */
+.empty{text-align:center;padding:3.5rem 1rem;color:var(--text3)}
+.empty-icon{font-size:2.5rem;display:block;margin-bottom:.75rem}
+.empty-title{font-size:.9rem;font-weight:600;color:var(--text2);margin-bottom:.35rem}
+/* Toast */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:.6rem 1.2rem;border-radius:var(--radius);font-size:.8125rem;box-shadow:var(--shadow-lg);z-index:999;animation:slideUp .2s ease;pointer-events:none}
+/* Detail panel */
+.detail-badge-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+.notes-content{background:var(--surface2);border-radius:var(--radius);padding:1rem;white-space:pre-wrap;font-size:.875rem;line-height:1.7;border:1px solid var(--border)}
+.attendee-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:var(--blue-light);color:var(--blue-text);border-radius:12px;font-size:.75rem;font-weight:500}
+.attendee-av{width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700}
+/* Overdue highlight */
+.overdue-row{border-left:3px solid var(--red)}
+.today-row{border-left:3px solid var(--amber)}
+/* Misc */
+.flex{display:flex}.items-center{align-items:center}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}
+.justify-between{display:flex;align-items:center;justify-content:space-between}
+.text-sm{font-size:.8rem}.text-xs{font-size:.72rem}.text-muted{color:var(--text2)}
+.mb-1{margin-bottom:.25rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}
+.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}
+.font-semibold{font-weight:600}.font-bold{font-weight:700}
+.w-full{width:100%}
+.filter-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
+.view-toggle{display:flex;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.view-toggle button{padding:.35rem .7rem;border:none;background:none;cursor:pointer;color:var(--text2);font-size:.8rem;transition:.12s all}
+.view-toggle button.active{background:var(--blue);color:#fff}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-left">
+    <h1>Meeting Notes</h1>
+    <p>Track meetings &amp; action items</p>
+  </div>
+  <div class="header-right">
+    <button class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="app.exportData()">↓ Export</button>
+    <label class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.3);cursor:pointer">
+      ↑ Import
+      <input type="file" accept=".json" onchange="app.importData(event)" style="display:none">
+    </label>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-tabs">
+      <button class="tab active" id="tab-dashboard" onclick="app.setView('dashboard')">
+        Dashboard
+      </button>
+      <button class="tab" id="tab-meetings" onclick="app.setView('meetings')">
+        Meetings <span class="tab-count" id="meeting-count">0</span>
+      </button>
+      <button class="tab" id="tab-todos" onclick="app.setView('todos')">
+        Todos <span class="tab-count" id="todo-count">0</span>
+      </button>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-success btn-sm" onclick="app.showMeetingForm()">+ Meeting</button>
+      <button class="btn btn-primary btn-sm" onclick="app.showTodoForm()">+ Todo</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container" id="content"></div>
+
+<script>
+const app = {
+  meetings: [], todos: [],
+  currentView: 'dashboard',
+  currentAttendees: [], currentTags: [], currentTodoTags: [],
+  searchQ: '',
+
+  init() {
+    try {
+      const m = localStorage.getItem('meetings');
+      const t = localStorage.getItem('todos');
+      this.meetings = m ? JSON.parse(m) : this.sampleData().meetings;
+      this.todos = t ? JSON.parse(t) : this.sampleData().todos;
+    } catch(e) { this.meetings = []; this.todos = []; }
+    this.render();
+  },
+
+  sampleData() {
+    const today = new Date().toISOString().split('T')[0];
+    const yest = new Date(Date.now()-86400000).toISOString().split('T')[0];
+    return {
+      meetings: [
+        {id:'m1',title:'Weekly 1-1 with Prasanna',type:'1-1',date:today,time:'10:00',attendees:['Prasanna','Tavi'],tags:['sprint','follow-up'],notes:'Discussed sprint progress. Action: Review Q2 roadmap by Friday.\nKey decisions: Will onboard new PM next month.',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()},
+        {id:'m2',title:'APEX Team Standup',type:'team',date:yest,time:'09:30',attendees:['Hebrews','Neethu','Luqman','Kavya'],tags:['standup'],notes:'Sprint day 3. Blocking issue on Heliosnext patch alert — Luqman investigating.',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}
+      ],
+      todos: [
+        {id:'t1',title:'Review Q2 roadmap',description:'Cross-check with Doug\'s handoff notes',priority:'high',dueDate:today,status:'not-started',tags:['roadmap'],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()},
+        {id:'t2',title:'Follow up on Heliosnext RCA',priority:'high',dueDate:yest,status:'not-started',tags:['incident'],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()},
+        {id:'t3',title:'Update VAT GS handoff doc',priority:'medium',dueDate:'',status:'in-progress',tags:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}
+      ]
+    };
+  },
+
+  save() {
+    localStorage.setItem('meetings', JSON.stringify(this.meetings));
+    localStorage.setItem('todos', JSON.stringify(this.todos));
+  },
+
+  toast(msg, dur=2000) {
+    document.querySelectorAll('.toast').forEach(t=>t.remove());
+    const t=document.createElement('div');t.className='toast';t.textContent=msg;
+    document.body.appendChild(t);setTimeout(()=>t.remove(),dur);
+  },
+
+  setView(v) {
+    this.currentView=v; this.searchQ=''; this.render();
+    ['dashboard','meetings','todos'].forEach(id=>{
+      document.getElementById('tab-'+id)?.classList.toggle('active',id===v);
+    });
+  },
+
+  render() {
+    const c=document.getElementById('content');
+    document.getElementById('meeting-count').textContent=this.meetings.length;
+    document.getElementById('todo-count').textContent=this.todos.filter(t=>t.status!=='completed').length;
+    if(this.currentView==='dashboard') c.innerHTML=this.renderDashboard();
+    else if(this.currentView==='meetings') c.innerHTML=this.renderMeetings();
+    else c.innerHTML=this.renderTodos();
+  },
+
+  // ─── Dashboard ───
+  renderDashboard() {
+    const today=new Date().toISOString().split('T')[0];
+    const weekAgo=new Date(Date.now()-7*86400000);
+    const pending=this.todos.filter(t=>t.status!=='completed').length;
+    const overdue=this.todos.filter(t=>t.status!=='completed'&&t.dueDate&&t.dueDate<today).length;
+    const weekMtgs=this.meetings.filter(m=>new Date(m.date)>=weekAgo).length;
+    const todayTodos=this.todos.filter(t=>t.status!=='completed'&&t.dueDate===today);
+    const overdueTodos=this.todos.filter(t=>t.status!=='completed'&&t.dueDate&&t.dueDate<today);
+    const recent=this.meetings.slice(0,5);
+
+    return `
+    <div class="stats-grid">
+      <div class="stat-card blue">
+        <div><div class="stat-label">Meetings this week</div><div class="stat-num">${weekMtgs}</div></div>
+        <span class="stat-icon">📅</span>
+      </div>
+      <div class="stat-card purple">
+        <div><div class="stat-label">Pending todos</div><div class="stat-num">${pending}</div></div>
+        <span class="stat-icon">✅</span>
+      </div>
+      <div class="stat-card red">
+        <div><div class="stat-label">Overdue items</div><div class="stat-num">${overdue}</div></div>
+        <span class="stat-icon">⚠️</span>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="justify-between" style="padding:1rem 1.25rem;border-bottom:1px solid var(--border)">
+          <span class="font-semibold">Recent meetings</span>
+          <button class="btn btn-ghost btn-sm" onclick="app.setView('meetings')">View all →</button>
+        </div>
+        ${recent.length===0?`<div class="empty"><span class="empty-icon">📝</span><div class="empty-title">No meetings yet</div></div>`:`
+          <div>${recent.map(m=>this.meetingRowHtml(m,true)).join('')}</div>
+        `}
+      </div>
+      <div class="card">
+        <div class="justify-between" style="padding:1rem 1.25rem;border-bottom:1px solid var(--border)">
+          <span class="font-semibold">Action items</span>
+          <button class="btn btn-ghost btn-sm" onclick="app.setView('todos')">View all →</button>
+        </div>
+        ${overdue===0&&todayTodos.length===0?`<div class="empty"><span class="empty-icon">🎉</span><div class="empty-title">All clear!</div><div class="text-xs text-muted">No overdue or due-today items</div></div>`:`
+          <div>
+            ${overdueTodos.length?`<div class="section-title">🔴 Overdue (${overdueTodos.length})</div>${overdueTodos.slice(0,3).map(t=>this.todoRowHtml(t)).join('')}`:''}
+            ${todayTodos.length?`<div class="section-title">🟠 Due today (${todayTodos.length})</div>${todayTodos.map(t=>this.todoRowHtml(t)).join('')}`:''}
+          </div>
+        `}
+      </div>
+    </div>`;
+  },
+
+  // ─── Meetings ───
+  renderMeetings() {
+    const q=this.searchQ.toLowerCase();
+    const filtered=q?this.meetings.filter(m=>m.title.toLowerCase().includes(q)||(m.attendees||[]).some(a=>a.toLowerCase().includes(q))||(m.tags||[]).some(t=>t.toLowerCase().includes(q))):this.meetings;
+    return `
+    <div class="filter-row">
+      <div class="search-bar" style="max-width:320px">
+        <span class="search-icon">🔍</span>
+        <input placeholder="Search meetings…" value="${this.searchQ}" oninput="app.searchQ=this.value;app.renderMeetingList()" id="mtg-search">
+      </div>
+      <span class="text-sm text-muted">${filtered.length} meeting${filtered.length!==1?'s':''}</span>
+    </div>
+    <div class="card" id="meeting-list">
+      ${filtered.length===0?`<div class="empty"><span class="empty-icon">📝</span><div class="empty-title">${this.searchQ?'No matches':'No meetings yet'}</div></div>`:
+        filtered.map(m=>this.meetingRowHtml(m,false)).join('')}
+    </div>`;
+  },
+
+  renderMeetingList() {
+    const q=this.searchQ.toLowerCase();
+    const filtered=q?this.meetings.filter(m=>m.title.toLowerCase().includes(q)||(m.attendees||[]).some(a=>a.toLowerCase().includes(q))||(m.tags||[]).some(t=>t.toLowerCase().includes(q))):this.meetings;
+    const list=document.getElementById('meeting-list');
+    if(list) list.innerHTML=filtered.length===0?`<div class="empty"><span class="empty-icon">📝</span><div class="empty-title">${this.searchQ?'No matches':'No meetings yet'}</div></div>`:filtered.map(m=>this.meetingRowHtml(m,false)).join('');
+    const countEl=document.querySelector('.filter-row .text-muted');
+    if(countEl) countEl.textContent=`${filtered.length} meeting${filtered.length!==1?'s':''}`;
+  },
+
+  meetingRowHtml(m,compact) {
+    const d=new Date(m.date+'T12:00:00');
+    const day=d.getDate();
+    const mon=d.toLocaleString('default',{month:'short'}).toUpperCase();
+    const typeColors={'1-1':'badge-blue','team':'badge-green','stakeholder':'badge-purple','design-review':'badge-amber','other':'badge-gray'};
+    const safeM=JSON.stringify(m).replace(/'/g,"\\'").replace(/"/g,'&quot;');
+    return `
+    <div class="meeting-row" onclick='app.showMeetingDetail(${JSON.stringify(m).replace(/'/g,"\\'")})'> 
+      <div class="meeting-date-col">
+        <div class="meeting-date-day">${day}</div>
+        <div class="meeting-date-mon">${mon}</div>
+      </div>
+      <div class="meeting-info">
+        <div class="meeting-title">${this.esc(m.title)}</div>
+        <div class="meeting-meta">
+          ${m.time?`<span class="text-xs text-muted">🕐 ${m.time}</span>`:''}
+          ${m.attendees?.length?`<span class="text-xs text-muted">👥 ${m.attendees.join(', ')}</span>`:''}
+          <span class="badge ${typeColors[m.type]||'badge-gray'}">${m.type}</span>
+          ${(m.tags||[]).map(t=>`<span class="badge badge-gray">#${t}</span>`).join('')}
+        </div>
+        ${!compact&&m.notes?`<div class="text-xs text-muted mt-1" style="display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden">${this.esc(m.notes)}</div>`:''}
+      </div>
+      <div class="meeting-actions">
+        <button class="btn-icon edit" onclick='event.stopPropagation();app.showMeetingForm(${JSON.stringify(m).replace(/'/g,"\\'")})'title="Edit">✏️</button>
+        <button class="btn-icon danger" onclick='event.stopPropagation();app.deleteMeeting("${m.id}")' title="Delete">🗑️</button>
+      </div>
+    </div>`;
+  },
+
+  // ─── Todos ───
+  renderTodos() {
+    const today=new Date().toISOString().split('T')[0];
+    const cats={
+      overdue:this.todos.filter(t=>t.status!=='completed'&&t.dueDate&&t.dueDate<today),
+      today:this.todos.filter(t=>t.status!=='completed'&&t.dueDate===today),
+      upcoming:this.todos.filter(t=>t.status!=='completed'&&t.dueDate&&t.dueDate>today),
+      none:this.todos.filter(t=>t.status!=='completed'&&!t.dueDate),
+      done:this.todos.filter(t=>t.status==='completed')
+    };
+    const sec=(label,items,cls='')=>items.length===0?'':
+      `<div class="section-title">${label} <span style="font-weight:400;opacity:.7">${items.length}</span></div>
+       <div>${items.map(t=>this.todoRowHtml(t,cls)).join('')}</div>`;
+    return `
+    <div class="filter-row">
+      <div class="search-bar" style="max-width:320px">
+        <span class="search-icon">🔍</span>
+        <input placeholder="Search todos…" value="${this.searchQ}" oninput="app.filterTodos(this.value)">
+      </div>
+    </div>
+    <div class="card" id="todo-list">
+      ${this.todos.length===0?`<div class="empty"><span class="empty-icon">✅</span><div class="empty-title">No todos yet</div></div>`:`
+        ${sec('🔴 Overdue', cats.overdue,'overdue-row')}
+        ${sec('🟠 Due today', cats.today,'today-row')}
+        ${sec('🟢 Upcoming', cats.upcoming)}
+        ${sec('⚪ No due date', cats.none)}
+        ${sec('✅ Completed', cats.done)}
+      `}
+    </div>`;
+  },
+
+  filterTodos(q) {
+    this.searchQ=q;
+    const filtered=q?this.todos.filter(t=>t.title.toLowerCase().includes(q.toLowerCase())):this.todos;
+    const today=new Date().toISOString().split('T')[0];
+    const cats={
+      overdue:filtered.filter(t=>t.status!=='completed'&&t.dueDate&&t.dueDate<today),
+      today:filtered.filter(t=>t.status!=='completed'&&t.dueDate===today),
+      upcoming:filtered.filter(t=>t.status!=='completed'&&t.dueDate&&t.dueDate>today),
+      none:filtered.filter(t=>t.status!=='completed'&&!t.dueDate),
+      done:filtered.filter(t=>t.status==='completed')
+    };
+    const sec=(label,items,cls='')=>items.length===0?'':
+      `<div class="section-title">${label} <span style="font-weight:400;opacity:.7">${items.length}</span></div>
+       <div>${items.map(t=>this.todoRowHtml(t,cls)).join('')}</div>`;
+    const list=document.getElementById('todo-list');
+    if(list) list.innerHTML=
+      `${sec('🔴 Overdue',cats.overdue,'overdue-row')}${sec('🟠 Due today',cats.today,'today-row')}${sec('🟢 Upcoming',cats.upcoming)}${sec('⚪ No due date',cats.none)}${sec('✅ Completed',cats.done)}`||
+      `<div class="empty"><span class="empty-icon">🔍</span><div class="empty-title">No matches</div></div>`;
+  },
+
+  todoRowHtml(t,cls='') {
+    const priColors={high:'badge-red',medium:'badge-amber',low:'badge-green'};
+    const priDots={high:'dot-high',medium:'dot-medium',low:'dot-low'};
+    const due=t.dueDate?new Date(t.dueDate+'T12:00:00').toLocaleDateString('en',{month:'short',day:'numeric'}):'';
+    return `
+    <div class="todo-row ${cls}">
+      <input type="checkbox" class="todo-cb" ${t.status==='completed'?'checked':''} onchange="app.toggleTodo('${t.id}',this)">
+      <div class="todo-content">
+        <div class="todo-title${t.status==='completed'?' done':''}">${this.esc(t.title)}</div>
+        ${t.description?`<div class="todo-desc">${this.esc(t.description)}</div>`:''}
+        <div class="todo-meta">
+          ${t.priority?`<span class="dot ${priDots[t.priority]||''}"></span><span class="badge ${priColors[t.priority]||'badge-gray'}">${t.priority}</span>`:''}
+          ${due?`<span class="text-xs text-muted">📅 ${due}</span>`:''}
+          ${t.status==='in-progress'?`<span class="badge badge-blue">in progress</span>`:''}
+          ${(t.tags||[]).map(tag=>`<span class="tag">#${tag}</span>`).join('')}
+        </div>
+      </div>
+      <div class="todo-actions">
+        <button class="btn-icon edit" onclick='app.showTodoForm(${JSON.stringify(t).replace(/'/g,"\\'")})'title="Edit">✏️</button>
+        <button class="btn-icon danger" onclick='app.deleteTodo("${t.id}")' title="Delete">🗑️</button>
+      </div>
+    </div>`;
+  },
+
+  // ─── CRUD ───
+  saveMeeting(data) {
+    const mtg={...data,id:data.id||'m_'+Date.now(),createdAt:data.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
+    if(data.id){const i=this.meetings.findIndex(m=>m.id===data.id);if(i>=0)this.meetings[i]=mtg;}
+    else this.meetings.unshift(mtg);
+    this.save();this.render();
+  },
+  deleteMeeting(id) {
+    if(!confirm('Delete this meeting?'))return;
+    this.meetings=this.meetings.filter(m=>m.id!==id);
+    this.save();this.render();this.toast('Meeting deleted');
+  },
+  saveTodo(data) {
+    const todo={...data,id:data.id||'t_'+Date.now(),createdAt:data.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
+    if(data.id){const i=this.todos.findIndex(t=>t.id===data.id);if(i>=0)this.todos[i]=todo;}
+    else this.todos.push(todo);
+    this.save();this.render();
+  },
+  deleteTodo(id) {
+    if(!confirm('Delete this todo?'))return;
+    this.todos=this.todos.filter(t=>t.id!==id);
+    this.save();this.render();this.toast('Todo deleted');
+  },
+  toggleTodo(id,cb) {
+    const todo=this.todos.find(t=>t.id===id);
+    if(!todo)return;
+    todo.status=cb.checked?'completed':'not-started';
+    todo.completedAt=cb.checked?new Date().toISOString():null;
+    this.save();
+    setTimeout(()=>this.render(),300);
+  },
+  exportData() {
+    const blob=new Blob([JSON.stringify({meetings:this.meetings,todos:this.todos,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=`meeting-notes-${new Date().toISOString().split('T')[0]}.json`;a.click();
+    URL.revokeObjectURL(a.href);this.toast('Exported successfully');
+  },
+  importData(e) {
+    const file=e.target.files[0];if(!file)return;
+    const r=new FileReader();
+    r.onload=ev=>{
+      try{
+        const data=JSON.parse(ev.target.result);
+        if(confirm('Replace current data with imported file?')){
+          this.meetings=data.meetings||[];this.todos=data.todos||[];
+          this.save();this.render();this.toast('Imported successfully');
+        }
+      }catch{this.toast('Import failed — check file format');}
+    };r.readAsText(file);
+  },
+
+  // ─── Modals ───
+  modal(html) {
+    const ov=document.createElement('div');
+    ov.className='modal-overlay';
+    ov.innerHTML=`<div class="modal">${html}</div>`;
+    ov.addEventListener('click',e=>{if(e.target===ov)ov.remove();});
+    document.body.appendChild(ov);
+    return ov;
+  },
+  closeModal() { document.querySelector('.modal-overlay')?.remove(); },
+
+  showMeetingDetail(m) {
+    const typeColors={'1-1':'badge-blue','team':'badge-green','stakeholder':'badge-purple','design-review':'badge-amber','other':'badge-gray'};
+    const d=new Date(m.date+'T12:00:00').toLocaleDateString('en',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    this.modal(`
+      <div class="modal-header">
+        <h2>${this.esc(m.title)}</h2>
+        <button class="btn-icon" onclick="app.closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-badge-row">
+          <span class="badge ${typeColors[m.type]||'badge-gray'}">${m.type}</span>
+          <span class="text-sm text-muted">📅 ${d}</span>
+          ${m.time?`<span class="text-sm text-muted">🕐 ${m.time}</span>`:''}
+        </div>
+        ${m.attendees?.length?`
+          <div class="mb-4">
+            <div class="text-xs text-muted mb-1" style="font-weight:600;text-transform:uppercase;letter-spacing:.05em">Attendees</div>
+            <div class="flex gap-2" style="flex-wrap:wrap">
+              ${m.attendees.map(a=>`<span class="attendee-chip"><span class="attendee-av">${a[0].toUpperCase()}</span>${a}</span>`).join('')}
+            </div>
+          </div>
+        `:''}
+        ${m.tags?.length?`
+          <div class="mb-4">
+            <div class="text-xs text-muted mb-1" style="font-weight:600;text-transform:uppercase;letter-spacing:.05em">Tags</div>
+            <div class="flex gap-2" style="flex-wrap:wrap">${m.tags.map(t=>`<span class="tag">#${t}</span>`).join('')}</div>
+          </div>
+        `:''}
+        ${m.notes?`
+          <div class="mb-4">
+            <div class="text-xs text-muted mb-1" style="font-weight:600;text-transform:uppercase;letter-spacing:.05em">Notes</div>
+            <div class="notes-content">${this.esc(m.notes)}</div>
+          </div>
+        `:''}
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="app.deleteMeeting('${m.id}');app.closeModal()" style="color:var(--red)">Delete</button>
+        <div style="flex:1"></div>
+        <button class="btn btn-ghost" onclick="app.closeModal()">Close</button>
+        <button class="btn btn-primary" onclick='app.closeModal();app.showMeetingForm(${JSON.stringify(m).replace(/'/g,"\\'")})'> ✏️ Edit</button>
+      </div>
+    `);
+  },
+
+  showMeetingForm(meeting=null) {
+    const today=new Date().toISOString().split('T')[0];
+    this.currentAttendees=meeting?.attendees?[...meeting.attendees]:[];
+    this.currentTags=meeting?.tags?[...meeting.tags]:[];
+    this.modal(`
+      <div class="modal-header">
+        <h2>${meeting?'Edit meeting':'New meeting'}</h2>
+        <button class="btn-icon" onclick="app.closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="lbl">Title *</label>
+          <input id="mf-title" value="${this.esc(meeting?.title||'')}" placeholder="e.g., Weekly 1-1 with Prasanna">
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="lbl">Type</label>
+            <select id="mf-type">
+              ${['1-1','team','stakeholder','design-review','other'].map(t=>`<option value="${t}"${meeting?.type===t?' selected':''}>${t}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="lbl">Date *</label>
+            <input type="date" id="mf-date" value="${meeting?.date||today}">
+          </div>
+          <div class="form-group">
+            <label class="lbl">Time</label>
+            <input type="time" id="mf-time" value="${meeting?.time||''}">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="lbl">Attendees</label>
+          <div class="flex gap-2 mb-1">
+            <input id="mf-attendee" placeholder="Name, then press Enter" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addAttendee()}">
+            <button class="btn btn-ghost btn-sm" onclick="app.addAttendee()">Add</button>
+          </div>
+          <div class="flex gap-2" id="attendee-list" style="flex-wrap:wrap;min-height:24px"></div>
+        </div>
+        <div class="form-group">
+          <label class="lbl">Tags</label>
+          <div class="flex gap-2 mb-1">
+            <input id="mf-tag" placeholder="Tag, then press Enter" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addTag()}">
+            <button class="btn btn-ghost btn-sm" onclick="app.addTag()">Add</button>
+          </div>
+          <div class="flex gap-2" id="tag-list" style="flex-wrap:wrap;min-height:24px"></div>
+        </div>
+        <div class="form-group">
+          <label class="lbl">Notes</label>
+          <textarea id="mf-notes" rows="7" placeholder="Key discussion points, decisions, follow-ups…">${this.esc(meeting?.notes||'')}</textarea>
+        </div>
+        <input type="hidden" id="mf-id" value="${meeting?.id||''}">
+        <input type="hidden" id="mf-created" value="${meeting?.createdAt||''}">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="app.closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="app.submitMeeting()">${meeting?'Update':'Save'} meeting</button>
+      </div>
+    `);
+    this.updateAttendeesDisplay();this.updateTagsDisplay();
+  },
+
+  addAttendee() {
+    const inp=document.getElementById('mf-attendee');
+    if(inp?.value.trim()){this.currentAttendees.push(inp.value.trim());inp.value='';this.updateAttendeesDisplay();}
+  },
+  removeAttendee(i){this.currentAttendees.splice(i,1);this.updateAttendeesDisplay();},
+  updateAttendeesDisplay() {
+    const c=document.getElementById('attendee-list');if(!c)return;
+    c.innerHTML=this.currentAttendees.map((a,i)=>`<span class="tag">${a}<button onclick="app.removeAttendee(${i})">✕</button></span>`).join('');
+  },
+  addTag() {
+    const inp=document.getElementById('mf-tag');
+    if(inp?.value.trim()){this.currentTags.push(inp.value.trim());inp.value='';this.updateTagsDisplay();}
+  },
+  removeTag(i){this.currentTags.splice(i,1);this.updateTagsDisplay();},
+  updateTagsDisplay() {
+    const c=document.getElementById('tag-list');if(!c)return;
+    c.innerHTML=this.currentTags.map((t,i)=>`<span class="tag">#${t}<button onclick="app.removeTag(${i})">✕</button></span>`).join('');
+  },
+  submitMeeting() {
+    const title=document.getElementById('mf-title')?.value.trim();
+    const date=document.getElementById('mf-date')?.value;
+    if(!title||!date){this.toast('Please fill required fields');return;}
+    this.saveMeeting({
+      id:document.getElementById('mf-id')?.value||'',
+      createdAt:document.getElementById('mf-created')?.value||'',
+      title,date,
+      type:document.getElementById('mf-type')?.value,
+      time:document.getElementById('mf-time')?.value,
+      notes:document.getElementById('mf-notes')?.value,
+      attendees:this.currentAttendees,tags:this.currentTags
+    });
+    this.closeModal();this.toast(document.getElementById('mf-id')?.value?'Meeting updated':'Meeting saved');
+  },
+
+  showTodoForm(todo=null) {
+    this.currentTodoTags=todo?.tags?[...todo.tags]:[];
+    this.modal(`
+      <div class="modal-header">
+        <h2>${todo?'Edit todo':'New todo'}</h2>
+        <button class="btn-icon" onclick="app.closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="lbl">Title *</label>
+          <input id="tf-title" value="${this.esc(todo?.title||'')}" placeholder="What needs to be done?">
+        </div>
+        <div class="form-group">
+          <label class="lbl">Description</label>
+          <textarea id="tf-desc" rows="2" placeholder="Additional details…">${this.esc(todo?.description||'')}</textarea>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="lbl">Priority</label>
+            <select id="tf-priority">
+              ${['high','medium','low'].map(p=>`<option value="${p}"${todo?.priority===p?' selected':''}>${p}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="lbl">Due date</label>
+            <input type="date" id="tf-due" value="${todo?.dueDate||''}">
+          </div>
+          <div class="form-group">
+            <label class="lbl">Status</label>
+            <select id="tf-status">
+              ${['not-started','in-progress','completed'].map(s=>`<option value="${s}"${todo?.status===s?' selected':''}>${s}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="lbl">Tags</label>
+          <div class="flex gap-2 mb-1">
+            <input id="tf-tag" placeholder="Tag, then Enter" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addTodoTag()}">
+            <button class="btn btn-ghost btn-sm" onclick="app.addTodoTag()">Add</button>
+          </div>
+          <div class="flex gap-2" id="todo-tag-list" style="flex-wrap:wrap;min-height:24px"></div>
+        </div>
+        <input type="hidden" id="tf-id" value="${todo?.id||''}">
+        <input type="hidden" id="tf-created" value="${todo?.createdAt||''}">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="app.closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="app.submitTodo()">${todo?'Update':'Save'} todo</button>
+      </div>
+    `);
+    this.updateTodoTagsDisplay();
+  },
+  addTodoTag(){const inp=document.getElementById('tf-tag');if(inp?.value.trim()){this.currentTodoTags.push(inp.value.trim());inp.value='';this.updateTodoTagsDisplay();}},
+  removeTodoTag(i){this.currentTodoTags.splice(i,1);this.updateTodoTagsDisplay();},
+  updateTodoTagsDisplay(){const c=document.getElementById('todo-tag-list');if(!c)return;c.innerHTML=this.currentTodoTags.map((t,i)=>`<span class="tag">#${t}<button onclick="app.removeTodoTag(${i})">✕</button></span>`).join('');},
+  submitTodo() {
+    const title=document.getElementById('tf-title')?.value.trim();
+    if(!title){this.toast('Please enter a title');return;}
+    this.saveTodo({
+      id:document.getElementById('tf-id')?.value||'',
+      createdAt:document.getElementById('tf-created')?.value||'',
+      title,
+      description:document.getElementById('tf-desc')?.value,
+      priority:document.getElementById('tf-priority')?.value,
+      dueDate:document.getElementById('tf-due')?.value,
+      status:document.getElementById('tf-status')?.value,
+      tags:this.currentTodoTags
+    });
+    this.closeModal();this.toast(document.getElementById('tf-id')?.value?'Todo updated':'Todo saved');
+  },
+
+  esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+};
+
+document.addEventListener('DOMContentLoaded',()=>app.init());
+</script>
+</body>
+</html>
