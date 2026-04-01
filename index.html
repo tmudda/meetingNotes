@@ -38,19 +38,15 @@
   }
 }
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh}
-
-/* ── Layout ── */
 .app{display:flex;flex-direction:column;height:100vh}
 .header{background:var(--surface);border-bottom:1px solid var(--border);padding:.75rem 1.25rem;display:flex;align-items:center;gap:.75rem;flex-shrink:0;box-shadow:var(--shadow)}
 .header-logo{font-size:1rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:.4rem}
 .header-logo span{color:var(--blue)}
 .header-actions{margin-left:auto;display:flex;gap:.5rem;align-items:center}
 .body{display:flex;flex:1;overflow:hidden}
-.sidebar{width:200px;background:var(--surface);border-right:1px solid var(--border);padding:.75rem .5rem;flex-shrink:0;display:flex;flex-direction:column;gap:2px}
+.sidebar{width:200px;background:var(--surface);border-right:1px solid var(--border);padding:.75rem .5rem;flex-shrink:0;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
 .main{flex:1;overflow-y:auto;padding:1.25rem}
 @media(max-width:640px){.sidebar{display:none}.main{padding:1rem}}
-
-/* ── Sidebar nav ── */
 .nav-item{display:flex;align-items:center;gap:.6rem;padding:.5rem .75rem;border-radius:var(--radius);cursor:pointer;font-size:.8125rem;font-weight:500;color:var(--text2);border:none;background:none;width:100%;text-align:left;transition:.12s}
 .nav-item:hover{background:var(--surface2);color:var(--text)}
 .nav-item.active{background:var(--blue-bg);color:var(--blue)}
@@ -58,8 +54,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
 .nav-item.active .count{background:var(--blue-light);color:var(--blue-text)}
 .nav-section{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);padding:.5rem .75rem .2rem;margin-top:.25rem}
 .nav-divider{height:1px;background:var(--border);margin:.5rem .25rem}
-
-/* ── Buttons ── */
 .btn{display:inline-flex;align-items:center;gap:5px;padding:.4rem .8rem;border-radius:var(--radius);font-size:.8rem;font-weight:500;cursor:pointer;border:none;transition:.12s;white-space:nowrap;font-family:inherit}
 .btn:active{transform:scale(.97)}
 .btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{opacity:.9}
@@ -71,17 +65,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
 .btn-icon:hover{background:var(--surface2);color:var(--text)}
 .btn-icon.del:hover{background:var(--red-light);color:var(--red)}
 .btn-icon.edit:hover{background:var(--blue-bg);color:var(--blue)}
-
-/* ── Quick capture FAB ── */
 .fab{position:fixed;bottom:1.5rem;right:1.5rem;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;border:none;cursor:pointer;font-size:1.3rem;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);z-index:50;transition:.2s;font-family:inherit}
 .fab:hover{transform:scale(1.08);opacity:.95}
 .fab:active{transform:scale(.95)}
-
-/* ── Cards ── */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
 .card-hover{transition:.15s}.card-hover:hover{box-shadow:var(--shadow-md);border-color:var(--border2)}
-
-/* ── Stat cards ── */
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.25rem}
 @media(max-width:800px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:.9rem 1rem;cursor:pointer;transition:.15s;display:flex;justify-content:space-between;align-items:flex-start}
@@ -91,18 +79,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-seri
 .stat-num{font-size:1.75rem;font-weight:700;line-height:1;color:var(--text)}
 .stat-label{font-size:.65rem;color:var(--text2);margin-top:3px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .stat-icon{font-size:1.3rem;opacity:.4}
-
-/* ── Forms ── */
 .form-row{margin-bottom:.75rem}
 .lbl{display:block;font-size:.7rem;font-weight:700;color:var(--text2);margin-bottom:3px;text-transform:uppercase;letter-spacing:.05em}
-input[type=text],input[type=date],textarea,select{width:100%;padding:.48rem .7rem;border:1px solid var(--border2);border-radius:var(--radius);font-size:.875rem;font-family:inherit;background:var(--surface);color:var(--text);transition:.12s}
-input[type=text]:focus,input[type=date]:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+input[type=text],input[type=date],input[type=number],textarea,select{width:100%;padding:.48rem .7rem;border:1px solid var(--border2);border-radius:var(--radius);font-size:.875rem;font-family:inherit;background:var(--surface);color:var(--text);transition:.12s}
+input[type=text]:focus,input[type=date]:focus,input[type=number]:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
 textarea{resize:vertical;min-height:80px;line-height:1.6}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
 .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.65rem}
 @media(max-width:560px){.grid-2,.grid-3{grid-template-columns:1fr}}
-
-/* ── Badges / Tags ── */
 .badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:9px;font-size:.67rem;font-weight:600}
 .badge-blue{background:var(--blue-light);color:var(--blue-text)}
 .badge-green{background:var(--green-light);color:var(--green-text)}
@@ -115,8 +99,6 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
 .tag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;background:var(--surface2);color:var(--text2);border-radius:9px;font-size:.7rem;border:1px solid var(--border)}
 .tag button{background:none;border:none;cursor:pointer;color:var(--text3);padding:0;line-height:1;font-size:.72rem;display:flex}
 .tag button:hover{color:var(--red)}
-
-/* ── Modal ── */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:200;animation:fi .15s}
 .modal{background:var(--surface);border-radius:var(--radius-xl);width:100%;max-width:580px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:su .18s ease}
 .modal.modal-sm{max-width:420px}
@@ -127,14 +109,10 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
 .mfoot{padding:.875rem 1.25rem;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:.5rem;position:sticky;bottom:0;background:var(--surface)}
 @keyframes fi{from{opacity:0}to{opacity:1}}
 @keyframes su{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-
-/* ── Quick capture ── */
 .qc-area{font-family:inherit;font-size:.875rem;width:100%;padding:.6rem .75rem;border:1px solid var(--border2);border-radius:var(--radius);background:var(--surface);color:var(--text);resize:none;line-height:1.7}
 .qc-area:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
 .qc-hint{font-size:.72rem;color:var(--text3);margin-top:.4rem;line-height:1.5}
 .qc-hint code{background:var(--surface2);padding:1px 4px;border-radius:4px;font-family:monospace;font-size:.7rem}
-
-/* ── MOM rows ── */
 .mom-row{padding:.875rem 1.1rem;border-bottom:1px solid var(--border);display:flex;gap:.75rem;cursor:pointer;transition:.1s;align-items:flex-start}
 .mom-row:last-child{border-bottom:none}
 .mom-row:hover{background:var(--surface2)}
@@ -147,8 +125,6 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
 .mom-meta{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
 .mom-actions{display:flex;gap:1px;opacity:0;transition:.1s;flex-shrink:0}
 .mom-row:hover .mom-actions{opacity:1}
-
-/* ── Action item rows ── */
 .ai-row{display:flex;gap:.6rem;align-items:flex-start;padding:.65rem 1.1rem;border-bottom:1px solid var(--border);transition:.1s}
 .ai-row:last-child{border-bottom:none}
 .ai-row:hover{background:var(--surface2)}
@@ -163,8 +139,6 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
 .ai-row:hover .ai-actions{opacity:1}
 .owner-chip{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;background:var(--orange-light);color:var(--orange-text);border-radius:9px;font-size:.68rem;font-weight:600}
 .owner-av{width:14px;height:14px;border-radius:50%;background:var(--orange);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.52rem;font-weight:700;flex-shrink:0}
-
-/* ── Todo rows ── */
 .todo-row{display:flex;gap:.65rem;align-items:flex-start;padding:.7rem 1.1rem;border-bottom:1px solid var(--border);transition:.1s}
 .todo-row:last-child{border-bottom:none}
 .todo-row:hover{background:var(--surface2)}
@@ -178,19 +152,13 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
 .todo-meta{display:flex;gap:.35rem;margin-top:4px;flex-wrap:wrap;align-items:center}
 .todo-actions{display:flex;gap:1px;opacity:0;transition:.1s;flex-shrink:0}
 .todo-row:hover .todo-actions{opacity:1}
-
-/* ── Section header ── */
 .sh{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text2);padding:.4rem 1.1rem;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.35rem}
-
-/* ── People view ── */
 .person-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.1rem;cursor:pointer;transition:.15s}
 .person-card:hover{box-shadow:var(--shadow-md);border-color:var(--border2)}
 .person-av{width:36px;height:36px;border-radius:50%;background:var(--orange-light);color:var(--orange-text);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;flex-shrink:0}
 .progress-track{background:var(--surface3);border-radius:4px;height:5px;overflow:hidden;flex:1}
 .progress-fill{height:100%;border-radius:4px;transition:.3s width}
 .fill-green{background:var(--green)}.fill-amber{background:var(--amber)}.fill-red{background:var(--red)}
-
-/* ── In-form AI builder ── */
 .ai-builder{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:.65rem}
 .ai-builder-inputs{display:flex;gap:.4rem;margin-bottom:.4rem;flex-wrap:wrap}
 .ai-builder-inputs input{flex:1;min-width:100px}
@@ -198,40 +166,24 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
 .built-ai-item .owner{background:var(--orange-light);color:var(--orange-text);padding:1px 5px;border-radius:7px;font-size:.67rem;font-weight:600}
 .built-ai-item button{margin-left:auto;background:none;border:none;cursor:pointer;color:var(--text3);font-size:.75rem}
 .built-ai-item button:hover{color:var(--red)}
-
-/* ── Owner filter pills ── */
 .pill-row{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.75rem;align-items:center}
 .pill{padding:3px 10px;border-radius:10px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);font-size:.73rem;font-weight:500;cursor:pointer;transition:.12s}
 .pill:hover{border-color:var(--orange);color:var(--orange)}
 .pill.active{background:var(--orange-light);color:var(--orange-text);border-color:var(--orange)}
-
-/* ── Progress detail modal ── */
 .detail-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);margin-bottom:.4rem}
 .notes-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem .875rem;white-space:pre-wrap;font-size:.8125rem;line-height:1.75}
 .attendee-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;background:var(--blue-light);color:var(--blue-text);border-radius:9px;font-size:.72rem;font-weight:500}
 .av-blue{width:15px;height:15px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.52rem;font-weight:700;flex-shrink:0}
-
-/* ── Empty state ── */
 .empty{text-align:center;padding:2.5rem 1rem;color:var(--text3)}
 .empty-icon{font-size:1.75rem;display:block;margin-bottom:.4rem}
 .empty-title{font-size:.8125rem;font-weight:600;color:var(--text2);margin-bottom:.2rem}
-
-/* ── Filter banner ── */
 .filter-banner{display:flex;align-items:center;gap:.65rem;padding:.5rem .875rem;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.875rem;font-size:.8rem}
-
-/* ── Search ── */
 .search-wrap{position:relative;flex:1;max-width:260px}
 .search-wrap input{padding:.38rem .65rem .38rem 1.75rem}
 .search-icon{position:absolute;left:.55rem;top:50%;transform:translateY(-50%);color:var(--text3);font-size:.75rem;pointer-events:none}
-
-/* ── Toast ── */
 .toast{position:fixed;bottom:1.25rem;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:.5rem 1rem;border-radius:var(--radius);font-size:.78rem;box-shadow:var(--shadow-lg);z-index:999;pointer-events:none;animation:su .2s ease}
-
-/* ── Dot ── */
 .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .dot-high{background:var(--red)}.dot-med{background:var(--amber)}.dot-low{background:var(--green)}
-
-/* ── Misc utils ── */
 .flex{display:flex}.items-center{align-items:center}
 .jbet{display:flex;align-items:center;justify-content:space-between}
 .gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}
@@ -241,12 +193,55 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
 .fw6{font-weight:600}.fw7{font-weight:700}
 .page-title{font-size:1.0625rem;font-weight:700;margin-bottom:1rem;color:var(--text)}
 .filter-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.875rem}
+
+/* ── Team Allocation ── */
+.alloc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.25rem}
+@media(max-width:800px){.alloc-stats{grid-template-columns:repeat(2,1fr)}}
+.sprint-tabs-row{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
+.sprint-tab{padding:.3rem .8rem;border-radius:20px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);font-size:.75rem;font-weight:500;cursor:pointer;transition:.12s;white-space:nowrap}
+.sprint-tab:hover{border-color:var(--purple);color:var(--purple)}
+.sprint-tab.active{background:var(--purple-light);color:var(--purple-text);border-color:var(--purple)}
+.sprint-tab.is-active-sprint{border-color:var(--green);color:var(--green-text);font-weight:600}
+.sprint-tab.active.is-active-sprint{background:var(--green-light);color:var(--green-text);border-color:var(--green)}
+.alloc-table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border);font-size:.8125rem}
+.alloc-table thead{background:var(--surface2)}
+.alloc-table th{padding:.6rem 1rem;text-align:left;font-weight:700;color:var(--text2);font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--border);white-space:nowrap}
+.alloc-table td{padding:.7rem 1rem;border-bottom:1px solid var(--border);vertical-align:middle}
+.alloc-table tr:last-child td{border-bottom:none}
+.alloc-table tr:hover td{background:var(--surface2)}
+.member-cell{display:flex;align-items:center;gap:.6rem}
+.m-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0}
+.m-name{font-weight:600;font-size:.8125rem;color:var(--text)}
+.m-role{font-size:.7rem;color:var(--text3)}
+.task-tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:9px;font-size:.68rem;font-weight:500;margin:1px 2px 1px 0;cursor:default}
+.cap-bar-wrap{display:flex;align-items:center;gap:.4rem;min-width:80px}
+.cap-bar{height:5px;background:var(--surface3);border-radius:3px;flex:1;overflow:hidden}
+.cap-bar-fill{height:100%;border-radius:3px;transition:.3s}
+.status-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:9px;font-size:.68rem;font-weight:600}
+.sprint-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.75rem;margin-top:.75rem}
+.sprint-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:.9rem 1rem;cursor:pointer;transition:.15s}
+.sprint-card:hover{box-shadow:var(--shadow-md);border-color:var(--border2)}
+.sprint-card.selected{border:2px solid var(--purple);background:var(--purple-light)}
+.sprint-card-name{font-weight:700;font-size:.9rem;color:var(--text)}
+.sprint-card.selected .sprint-card-name{color:var(--purple-text)}
+.sprint-card-dates{font-size:.7rem;color:var(--text3);margin-top:2px}
+.sprint-card-goal{font-size:.72rem;color:var(--text2);margin-top:.4rem}
+.sprint-card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:.6rem}
+.view-toggle{display:flex;gap:2px;background:var(--surface2);border:1px solid var(--border);padding:3px;border-radius:var(--radius)}
+.view-btn{padding:.25rem .65rem;border-radius:6px;font-size:.75rem;cursor:pointer;border:none;background:none;color:var(--text2);font-family:inherit;font-weight:500}
+.view-btn.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.member-grid-view{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.5rem;overflow-x:auto}
+.member-col-header{font-size:.7rem;font-weight:700;color:var(--text2);padding:.4rem .6rem;background:var(--surface2);border-bottom:1px solid var(--border);text-align:center}
+.cross-cell{padding:.5rem .6rem;border-bottom:1px solid var(--border);cursor:pointer;transition:.12s;min-height:52px;display:flex;flex-direction:column;gap:2px}
+.cross-cell:hover{background:var(--blue-bg)}
+.chips-area{display:flex;flex-wrap:wrap;gap:2px}
+.task-chip-edit{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;font-size:.7rem}
+.task-chip-edit button{background:none;border:none;cursor:pointer;color:var(--text3);font-size:.75rem;line-height:1;padding:0}
+.task-chip-edit button:hover{color:var(--red)}
 </style>
 </head>
 <body>
 <div class="app">
-
-  <!-- Header -->
   <div class="header">
     <div class="header-logo">📝 <span>MOM</span> & Todos</div>
     <div class="header-actions">
@@ -254,9 +249,7 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
       <label class="btn btn-ghost btn-sm" style="cursor:pointer">↑ Import<input type="file" accept=".json" onchange="app.importData(event)" style="display:none"></label>
     </div>
   </div>
-
   <div class="body">
-    <!-- Sidebar -->
     <div class="sidebar">
       <div class="nav-section">Workspace</div>
       <button class="nav-item active" id="nav-dashboard" onclick="app.go('dashboard')">🏠 Dashboard</button>
@@ -268,28 +261,73 @@ textarea{resize:vertical;min-height:80px;line-height:1.6}
       <div class="nav-divider"></div>
       <div class="nav-section">People</div>
       <button class="nav-item" id="nav-people" onclick="app.go('people')">👥 By Person</button>
+      <div class="nav-divider"></div>
+      <div class="nav-section">Team</div>
+      <button class="nav-item" id="nav-allocation" onclick="app.go('allocation')">📊 Allocation</button>
+      <button class="nav-item" id="nav-sprints" onclick="app.go('sprints')">🏃 Sprints</button>
     </div>
-
-    <!-- Main -->
     <div class="main" id="main"></div>
   </div>
 </div>
-
-<!-- FAB -->
-<button class="fab" onclick="app.quickCapture()" title="Quick capture (after a meeting)">+</button>
+<button class="fab" onclick="app.quickCapture()" title="Quick capture">+</button>
 
 <script>
-const app = {
-  notes:[], todos:[],
-  view:'dashboard', ownerFilter:'', todoFilter:'', personView:null,
-  _tags:[], _attendees:[], _ais:[], _ttags:[],
+const MEMBER_COLORS=[
+  ['#6d28d9','#ede9fe'],['#0891b2','#cffafe'],['#059669','#d1fae5'],
+  ['#d97706','#fef3c7'],['#db2777','#fce7f3'],['#7c3aed','#ede9fe'],
+  ['#0284c7','#e0f2fe'],['#16a34a','#dcfce7'],['#dc2626','#fee2e2'],
+  ['#0d9488','#ccfbf1'],['#9333ea','#f3e8ff']
+];
+const STATUS_MAP={
+  planned:{bg:'#f3f4f6',color:'#374151',label:'Planned'},
+  inprogress:{bg:'#eff6ff',color:'#1d4ed8',label:'In Progress'},
+  done:{bg:'#dcfce7',color:'#15803d',label:'Done'},
+  blocked:{bg:'#fee2e2',color:'#b91c1c',label:'Blocked'}
+};
+const TAG_COLORS=['badge-blue','badge-green','badge-amber','badge-purple','badge-teal','badge-orange'];
+
+const DEFAULT_MEMBERS=[
+  {id:'m1',name:'Arafat',role:'Engineer',team:'Engineering'},
+  {id:'m2',name:'Aravind',role:'Engineer',team:'Engineering'},
+  {id:'m3',name:'Harish',role:'Engineer',team:'Engineering'},
+  {id:'m4',name:'Hebrews',role:'Engineer',team:'Engineering'},
+  {id:'m5',name:'Miguel',role:'Engineer',team:'Engineering'},
+  {id:'m6',name:'Rajashree',role:'Engineer',team:'Engineering'},
+  {id:'m7',name:'Ratnakar',role:'Engineer',team:'Engineering'},
+  {id:'m8',name:'Roopa',role:'Engineer',team:'Engineering'},
+  {id:'m9',name:'Sreenidhi',role:'Engineer',team:'Engineering'},
+  {id:'m10',name:'Yogaa',role:'Engineer',team:'Engineering'},
+  {id:'m11',name:'Yogesh',role:'Engineer',team:'Engineering'},
+];
+const DEFAULT_SPRINTS=[
+  {id:'S338',name:'S338',start:'2026-04-07',end:'2026-04-20',status:'active',goal:'Q2 Kickoff Sprint'},
+  {id:'S339',name:'S339',start:'2026-04-21',end:'2026-05-04',status:'upcoming',goal:''},
+  {id:'S340',name:'S340',start:'2026-05-05',end:'2026-05-18',status:'upcoming',goal:''},
+  {id:'S341',name:'S341',start:'2026-05-19',end:'2026-06-01',status:'upcoming',goal:''},
+  {id:'S342',name:'S342',start:'2026-06-02',end:'2026-06-15',status:'upcoming',goal:''},
+  {id:'S343',name:'S343',start:'2026-06-16',end:'2026-06-29',status:'upcoming',goal:''},
+];
+
+const app={
+  notes:[],todos:[],
+  // allocation state
+  members:[],sprints:[],allocations:{},
+  currentSprint:'S338',allocView:'sprint',
+  // original state
+  view:'dashboard',ownerFilter:'',todoFilter:'',personView:null,
+  _tags:[],_attendees:[],_ais:[],_ttags:[],
+  _tempTasks:[],_editAllocKey:null,
 
   init(){
     try{
-      const n=localStorage.getItem('v2_notes'), t=localStorage.getItem('v2_todos');
-      this.notes = n?JSON.parse(n):this.seed().notes;
-      this.todos = t?JSON.parse(t):this.seed().todos;
-    }catch{this.notes=[];this.todos=[];}
+      const n=localStorage.getItem('v2_notes'),t=localStorage.getItem('v2_todos');
+      const m=localStorage.getItem('v2_members'),s=localStorage.getItem('v2_sprints'),a=localStorage.getItem('v2_allocs');
+      this.notes=n?JSON.parse(n):this.seed().notes;
+      this.todos=t?JSON.parse(t):this.seed().todos;
+      this.members=m?JSON.parse(m):DEFAULT_MEMBERS;
+      this.sprints=s?JSON.parse(s):DEFAULT_SPRINTS;
+      this.allocations=a?JSON.parse(a):{};
+    }catch{this.notes=[];this.todos=[];this.members=DEFAULT_MEMBERS;this.sprints=DEFAULT_SPRINTS;this.allocations={};}
     this.render();
   },
 
@@ -299,29 +337,15 @@ const app = {
     const d2=new Date(Date.now()-2*86400000).toISOString().split('T')[0];
     return{
       notes:[
-        {id:'n1',title:'RTB Daily Syncup',date:t,attendees:['Hebrews','Neethu','Luqman','Kavya','Tavi'],tags:['rtb','incident'],
-         notes:'Heliosnext patch decline alert recurring.\nRoot cause: incorrect manifest via evergreen rollout — sandbox changes leaked to prod.\nPattern correlates with Elmo ramp for Brazil VISA PPCP transactions.',
-         ais:[
-           {id:'a1',text:'Confirm if auto-rollout is reintroducing bad manifest',owner:'Luqman',due:t,done:false},
-           {id:'a2',text:'Check if Brazil 3DS ramp needs to be paused',owner:'Kavya',due:t,done:false},
-           {id:'a3',text:'Send RCA update to stakeholders by EOD',owner:'Tavi',due:t,done:true,closedAt:new Date().toISOString()}
-         ],createdAt:new Date().toISOString()},
-        {id:'n2',title:'VAT GS – Handoff from Doug',date:y,attendees:['Doug','Tavi','Abhishek','Ricardo'],tags:['vat','handoff'],
-         notes:'Doug leaving April 2nd. Knowledge transfer on MX VAT GS.\nNegative fees fix slated for Q2. Brazil VAT GS in EP testing.',
-         ais:[
-           {id:'a4',text:'Finalize handoff doc before April 2',owner:'Abhishek',due:y,done:false},
-           {id:'a5',text:'Set up follow-up cadence with new owners',owner:'Tavi',due:y,done:true,closedAt:new Date().toISOString()},
-           {id:'a6',text:'Confirm Q2 ETA for negative fees fix',owner:'Ricardo',due:'',done:false}
-         ],createdAt:new Date().toISOString()},
-        {id:'n3',title:'PPDC Auto Top-Up Sync',date:d2,attendees:['Tavi','Ravi','Neethu'],tags:['ppdc'],
-         notes:'Sprint progress review. Blocking issue on AU merchant routing resolved.\nNew sprint goal: complete E2E testing by end of week.',
-         ais:[
-           {id:'a7',text:'Share updated E2E test plan',owner:'Neethu',due:t,done:false},
-           {id:'a8',text:'Escalate AU routing fix to platform team',owner:'Tavi',due:d2,done:true,closedAt:new Date().toISOString()}
-         ],createdAt:new Date().toISOString()}
+        {id:'n1',title:'RTB Daily Syncup',date:t,attendees:['Hebrews','Aravind','Arafat','Yogesh','Tavi'],tags:['rtb','incident'],
+         notes:'Heliosnext patch decline alert recurring.\nRoot cause: incorrect manifest via evergreen rollout.',
+         ais:[{id:'a1',text:'Confirm if auto-rollout is reintroducing bad manifest',owner:'Arafat',due:t,done:false},{id:'a2',text:'Check if Brazil 3DS ramp needs to be paused',owner:'Harish',due:t,done:false},{id:'a3',text:'Send RCA update to stakeholders',owner:'Tavi',due:t,done:true,closedAt:new Date().toISOString()}],createdAt:new Date().toISOString()},
+        {id:'n2',title:'VAT GS – Handoff from Doug',date:y,attendees:['Rajashree','Ratnakar','Roopa'],tags:['vat'],
+         notes:'Doug leaving April 2nd. Knowledge transfer on MX VAT GS.',
+         ais:[{id:'a4',text:'Finalize handoff doc before April 2',owner:'Rajashree',due:y,done:false},{id:'a5',text:'Set up follow-up cadence',owner:'Ratnakar',due:y,done:true,closedAt:new Date().toISOString()}],createdAt:new Date().toISOString()}
       ],
       todos:[
-        {id:'t1',title:'Review Q2 roadmap priorities',desc:'Cross-check with Doug handoff notes',priority:'high',due:t,status:'open',tags:['roadmap'],createdAt:new Date().toISOString()},
+        {id:'t1',title:'Review Q2 roadmap priorities',desc:'',priority:'high',due:t,status:'open',tags:['roadmap'],createdAt:new Date().toISOString()},
         {id:'t2',title:'Update MX LE merchant contacts',desc:'',priority:'medium',due:'',status:'open',tags:[],createdAt:new Date().toISOString()}
       ]
     };
@@ -330,6 +354,9 @@ const app = {
   save(){
     localStorage.setItem('v2_notes',JSON.stringify(this.notes));
     localStorage.setItem('v2_todos',JSON.stringify(this.todos));
+    localStorage.setItem('v2_members',JSON.stringify(this.members));
+    localStorage.setItem('v2_sprints',JSON.stringify(this.sprints));
+    localStorage.setItem('v2_allocs',JSON.stringify(this.allocations));
   },
 
   toast(msg){
@@ -338,17 +365,16 @@ const app = {
     document.body.appendChild(t);setTimeout(()=>t.remove(),2200);
   },
 
-  go(v, sub){
-    this.view=v; this.ownerFilter=''; this.todoFilter='';
-    if(sub) this.personView=sub; else if(v!=='people') this.personView=null;
+  go(v,sub){
+    this.view=v;this.ownerFilter='';this.todoFilter='';
+    if(sub)this.personView=sub;else if(v!=='people')this.personView=null;
     this.render();
     document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
     document.getElementById('nav-'+v)?.classList.add('active');
   },
 
-  // all action items flattened
-  allAis(){ return this.notes.flatMap(n=>(n.ais||[]).map(a=>({...a,noteTitle:n.title,noteId:n.id,noteDate:n.date}))); },
-  allOwners(){ return [...new Set(this.allAis().map(a=>a.owner).filter(Boolean))].sort(); },
+  allAis(){return this.notes.flatMap(n=>(n.ais||[]).map(a=>({...a,noteTitle:n.title,noteId:n.id,noteDate:n.date})));},
+  allOwners(){return[...new Set(this.allAis().map(a=>a.owner).filter(Boolean))].sort();},
 
   render(){
     const all=this.allAis();
@@ -356,14 +382,261 @@ const app = {
     document.getElementById('c-actions').textContent=all.filter(a=>!a.done).length;
     document.getElementById('c-todos').textContent=this.todos.filter(t=>t.status!=='done').length;
     const m=document.getElementById('main');
-    if(this.view==='dashboard') m.innerHTML=this.vDashboard();
-    else if(this.view==='mom') m.innerHTML=this.vMom();
-    else if(this.view==='actions') m.innerHTML=this.vActions();
-    else if(this.view==='todos') m.innerHTML=this.vTodos();
-    else if(this.view==='people') m.innerHTML=this.vPeople();
+    if(this.view==='dashboard')m.innerHTML=this.vDashboard();
+    else if(this.view==='mom')m.innerHTML=this.vMom();
+    else if(this.view==='actions')m.innerHTML=this.vActions();
+    else if(this.view==='todos')m.innerHTML=this.vTodos();
+    else if(this.view==='people')m.innerHTML=this.vPeople();
+    else if(this.view==='allocation')m.innerHTML=this.vAllocation();
+    else if(this.view==='sprints')m.innerHTML=this.vSprints();
   },
 
-  // ─── Dashboard ────────────────────────────────────────
+  // ── Allocation helpers ──
+  allocKey(mid,sid){return mid+'_'+sid;},
+  getAlloc(mid,sid){
+    const k=this.allocKey(mid,sid);
+    if(!this.allocations[k])this.allocations[k]={tasks:[],pct:100,status:'planned'};
+    return this.allocations[k];
+  },
+  memberColor(idx){return MEMBER_COLORS[idx%MEMBER_COLORS.length];},
+  initials(name){return name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();},
+
+  // ── Allocation view ──
+  vAllocation(){
+    const sp=this.sprints.find(s=>s.id===this.currentSprint)||this.sprints[0];
+    if(!sp)return`<div class="page-title">Team Allocation</div><div class="empty card"><span class="empty-icon">🏃</span><div class="empty-title">No sprints yet</div><div class="xs muted">Add sprints first</div></div>`;
+    const allocated=this.members.filter(m=>(this.getAlloc(m.id,sp.id).tasks||[]).length>0).length;
+    const totalTasks=this.members.reduce((s,m)=>s+(this.getAlloc(m.id,sp.id).tasks||[]).length,0);
+    const avgPct=this.members.length?Math.round(this.members.reduce((s,m)=>s+(this.getAlloc(m.id,sp.id).pct||100),0)/this.members.length):0;
+    const stats=`<div class="alloc-stats">
+      <div class="stat blue"><div><div class="stat-label">Team Size</div><div class="stat-num">${this.members.length}</div></div><span class="stat-icon">👥</span></div>
+      <div class="stat green"><div><div class="stat-label">Allocated</div><div class="stat-num">${allocated}</div></div><span class="stat-icon">✅</span></div>
+      <div class="stat amber"><div><div class="stat-label">Total Tasks</div><div class="stat-num">${totalTasks}</div></div><span class="stat-icon">📋</span></div>
+      <div class="stat"><div><div class="stat-label">Avg Capacity</div><div class="stat-num">${avgPct}%</div></div><span class="stat-icon">⚡</span></div>
+    </div>`;
+    const tabs=this.sprints.map(s=>{
+      let cls='sprint-tab';
+      if(s.id===this.currentSprint)cls+=' active';
+      if(s.status==='active')cls+=' is-active-sprint';
+      return`<button class="${cls}" onclick="app.currentSprint='${s.id}';app.render()">${s.name}${s.status==='active'?' ●':''}</button>`;
+    }).join('');
+    const tableHtml=this.allocView==='sprint'?this.allocSprintTable(sp.id):this.allocMemberGrid(sp.id);
+    return`
+    <div class="jbet mb4">
+      <div class="page-title" style="margin:0">Team Allocation</div>
+      <div style="display:flex;gap:.5rem;align-items:center">
+        <div class="view-toggle">
+          <button class="view-btn${this.allocView==='sprint'?' active':''}" onclick="app.allocView='sprint';app.render()">By Sprint</button>
+          <button class="view-btn${this.allocView==='member'?' active':''}" onclick="app.allocView='member';app.render()">By Member</button>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="app.openAddMember()">+ Member</button>
+        <button class="btn btn-ghost btn-sm" onclick="app.go('sprints')">Manage Sprints</button>
+      </div>
+    </div>
+    ${stats}
+    <div class="sprint-tabs-row">${tabs}</div>
+    ${tableHtml}`;
+  },
+
+  allocSprintTable(sid){
+    if(!this.members.length)return`<div class="empty card"><span class="empty-icon">👥</span><div class="empty-title">No members yet</div></div>`;
+    const rows=this.members.map((m,i)=>{
+      const [col,bg]=this.memberColor(i);
+      const a=this.getAlloc(m.id,sid);
+      const pct=a.pct||100;
+      const barColor=pct<60?'var(--green)':pct<90?'var(--amber)':'var(--red)';
+      const st=STATUS_MAP[a.status]||STATUS_MAP.planned;
+      const taskHtml=a.tasks.length===0
+        ?`<span class="xs muted">— click to add tasks</span>`
+        :a.tasks.map((t,ti)=>`<span class="task-tag ${TAG_COLORS[ti%TAG_COLORS.length]}">${t}</span>`).join('');
+      return`<tr>
+        <td><div class="member-cell"><div class="m-av" style="background:${bg};color:${col}">${this.initials(m.name)}</div><div><div class="m-name">${m.name}</div><div class="m-role">${m.role}</div></div></div></td>
+        <td>${taskHtml}</td>
+        <td><div class="cap-bar-wrap"><div class="cap-bar"><div class="cap-bar-fill" style="width:${pct}%;background:${barColor}"></div></div><span class="xs muted">${pct}%</span></div></td>
+        <td><span class="status-pill" style="background:${st.bg};color:${st.color}">${st.label}</span></td>
+        <td style="white-space:nowrap">
+          <button class="btn btn-ghost btn-xs" onclick="app.openAllocEdit('${m.id}','${sid}','${m.name}')">Edit</button>
+          <button class="btn-icon del" onclick="app.removeMember('${m.id}')" style="margin-left:2px">🗑️</button>
+        </td>
+      </tr>`;
+    }).join('');
+    return`<div style="overflow-x:auto"><table class="alloc-table">
+      <thead><tr><th>Member</th><th>Tasks / Work Items</th><th>Capacity</th><th>Status</th><th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+  },
+
+  allocMemberGrid(sid){
+    if(!this.members.length)return`<div class="empty card"><span class="empty-icon">👥</span><div class="empty-title">No members yet</div></div>`;
+    const cards=this.members.map((m,i)=>{
+      const [col,bg]=this.memberColor(i);
+      const allSprintData=this.sprints.map(s=>{
+        const a=this.getAlloc(m.id,s.id);
+        const st=STATUS_MAP[a.status]||STATUS_MAP.planned;
+        return`<div style="margin-bottom:.4rem">
+          <div style="font-size:.68rem;font-weight:700;color:var(--text3);margin-bottom:2px">${s.name}${s.status==='active'?' ●':''}</div>
+          ${a.tasks.length===0?`<span class="xs muted">—</span>`:`<div>${a.tasks.map((t,ti)=>`<span class="task-tag ${TAG_COLORS[ti%TAG_COLORS.length]}" style="font-size:.65rem">${t}</span>`).join('')}</div><div style="margin-top:2px"><span class="status-pill" style="background:${st.bg};color:${st.color};font-size:.63rem">${st.label}</span></div>`}
+        </div>`;
+      }).join('');
+      return`<div class="card" style="padding:.875rem">
+        <div class="member-cell mb3">
+          <div class="m-av" style="background:${bg};color:${col};width:34px;height:34px">${this.initials(m.name)}</div>
+          <div><div class="m-name">${m.name}</div><div class="m-role">${m.role}</div></div>
+        </div>
+        ${allSprintData}
+      </div>`;
+    }).join('');
+    return`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem">${cards}</div>`;
+  },
+
+  // ── Sprints view ──
+  vSprints(){
+    const cards=this.sprints.map(s=>{
+      const isSelected=s.id===this.currentSprint;
+      const statusColors={active:{bg:'var(--green-light)',color:'var(--green-text)'},upcoming:{bg:'var(--surface2)',color:'var(--text2)'},completed:{bg:'var(--purple-light)',color:'var(--purple-text)'}};
+      const sc=statusColors[s.status]||statusColors.upcoming;
+      return`<div class="sprint-card${isSelected?' selected':''}" onclick="app.currentSprint='${s.id}';app.go('allocation')">
+        <div class="jbet">
+          <div class="sprint-card-name">${s.name}</div>
+          <button class="btn-icon del" onclick="event.stopPropagation();app.removeSprint('${s.id}')">🗑️</button>
+        </div>
+        <div class="sprint-card-dates">${s.start||'—'} → ${s.end||'—'}</div>
+        ${s.goal?`<div class="sprint-card-goal">${s.goal}</div>`:''}
+        <div class="sprint-card-footer">
+          <span class="status-pill" style="background:${sc.bg};color:${sc.color}">${s.status}</span>
+          ${isSelected?`<span class="xs" style="color:var(--purple)">● Viewing</span>`:'<span class="xs muted">Click to view →</span>'}
+        </div>
+      </div>`;
+    }).join('');
+    return`
+    <div class="jbet mb4">
+      <div class="page-title" style="margin:0">Sprint Management</div>
+      <button class="btn btn-primary btn-sm" onclick="app.openAddSprint()">+ Add Sprint</button>
+    </div>
+    <div class="sprint-card-grid">${cards||`<div class="empty card" style="grid-column:1/-1"><span class="empty-icon">🏃</span><div class="empty-title">No sprints yet</div></div>`}</div>`;
+  },
+
+  // ── Member modal ──
+  openAddMember(){
+    this.modal(`
+      <div class="mhead"><h2>Add Team Member</h2><button class="btn-icon" onclick="app.closeModal()">✕</button></div>
+      <div class="mbody">
+        <div class="grid-2">
+          <div class="form-row"><label class="lbl">Name *</label><input id="mn-name" placeholder="e.g. John"></div>
+          <div class="form-row"><label class="lbl">Role</label><input id="mn-role" placeholder="e.g. Engineer"></div>
+        </div>
+        <div class="grid-2">
+          <div class="form-row"><label class="lbl">Team</label><select id="mn-team"><option>Engineering</option><option>QA</option><option>Design</option><option>PM</option><option>DevOps</option><option>Other</option></select></div>
+          <div class="form-row"><label class="lbl">Capacity %</label><input type="number" id="mn-cap" min="0" max="100" value="100"></div>
+        </div>
+      </div>
+      <div class="mfoot">
+        <button class="btn btn-ghost" onclick="app.closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="app.saveMember()">Add Member</button>
+      </div>
+    `,'modal-sm');
+  },
+  saveMember(){
+    const name=document.getElementById('mn-name')?.value.trim();
+    if(!name){this.toast('Name is required');return;}
+    this.members.push({id:'m_'+Date.now(),name,role:document.getElementById('mn-role')?.value.trim()||'Engineer',team:document.getElementById('mn-team')?.value||'Engineering',capacity:parseInt(document.getElementById('mn-cap')?.value)||100});
+    this.save();this.closeModal();this.render();this.toast('Member added');
+  },
+  removeMember(mid){
+    if(!confirm('Remove this member and their allocations?'))return;
+    this.members=this.members.filter(m=>m.id!==mid);
+    Object.keys(this.allocations).forEach(k=>{if(k.startsWith(mid+'_'))delete this.allocations[k];});
+    this.save();this.render();this.toast('Member removed');
+  },
+
+  // ── Sprint modal ──
+  openAddSprint(){
+    this.modal(`
+      <div class="mhead"><h2>Add Sprint</h2><button class="btn-icon" onclick="app.closeModal()">✕</button></div>
+      <div class="mbody">
+        <div class="grid-2">
+          <div class="form-row"><label class="lbl">Sprint Name *</label><input id="sn-name" placeholder="e.g. S344"></div>
+          <div class="form-row"><label class="lbl">Status</label><select id="sn-status"><option value="upcoming">Upcoming</option><option value="active">Active</option><option value="completed">Completed</option></select></div>
+        </div>
+        <div class="grid-2">
+          <div class="form-row"><label class="lbl">Start Date</label><input type="date" id="sn-start"></div>
+          <div class="form-row"><label class="lbl">End Date</label><input type="date" id="sn-end"></div>
+        </div>
+        <div class="form-row"><label class="lbl">Goal / Notes</label><textarea id="sn-goal" rows="2" placeholder="Sprint goal..."></textarea></div>
+      </div>
+      <div class="mfoot">
+        <button class="btn btn-ghost" onclick="app.closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="app.saveSprint()">Add Sprint</button>
+      </div>
+    `,'modal-sm');
+  },
+  saveSprint(){
+    const name=document.getElementById('sn-name')?.value.trim();
+    if(!name){this.toast('Sprint name is required');return;}
+    if(this.sprints.find(s=>s.id===name)){this.toast('Sprint already exists');return;}
+    this.sprints.push({id:name,name,start:document.getElementById('sn-start')?.value||'',end:document.getElementById('sn-end')?.value||'',status:document.getElementById('sn-status')?.value||'upcoming',goal:document.getElementById('sn-goal')?.value.trim()||''});
+    this.save();this.closeModal();this.render();this.toast('Sprint added');
+  },
+  removeSprint(sid){
+    if(!confirm(`Remove sprint ${sid}?`))return;
+    this.sprints=this.sprints.filter(s=>s.id!==sid);
+    Object.keys(this.allocations).forEach(k=>{if(k.endsWith('_'+sid))delete this.allocations[k];});
+    if(this.currentSprint===sid)this.currentSprint=this.sprints[0]?.id||'';
+    this.save();this.render();this.toast('Sprint removed');
+  },
+
+  // ── Alloc edit modal ──
+  openAllocEdit(mid,sid,mname){
+    const k=this.allocKey(mid,sid);
+    const a=this.getAlloc(mid,sid);
+    this._editAllocKey=k;
+    this._tempTasks=[...a.tasks];
+    this.modal(`
+      <div class="mhead"><h2>Edit — ${mname} · ${sid}</h2><button class="btn-icon" onclick="app.closeModal()">✕</button></div>
+      <div class="mbody">
+        <div class="form-row">
+          <label class="lbl">Tasks / Work Items</label>
+          <div style="display:flex;gap:.4rem;margin-bottom:.5rem">
+            <input type="text" id="task-inp" placeholder="Add a task or work item..." onkeydown="if(event.key==='Enter'){event.preventDefault();app.addTempTask()}">
+            <button class="btn btn-ghost btn-sm" onclick="app.addTempTask()">Add</button>
+          </div>
+          <div id="temp-chips" style="display:flex;flex-wrap:wrap;gap:4px;min-height:24px"></div>
+        </div>
+        <div class="grid-2">
+          <div class="form-row"><label class="lbl">Allocation %</label><input type="number" id="alloc-pct" min="0" max="100" value="${a.pct||100}"></div>
+          <div class="form-row"><label class="lbl">Status</label><select id="alloc-st">
+            ${Object.entries(STATUS_MAP).map(([k,v])=>`<option value="${k}"${a.status===k?' selected':''}>${v.label}</option>`).join('')}
+          </select></div>
+        </div>
+      </div>
+      <div class="mfoot">
+        <button class="btn btn-ghost" onclick="app.closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="app.saveAllocEdit()">Save</button>
+      </div>
+    `);
+    this.renderTempChips();
+  },
+  addTempTask(){
+    const inp=document.getElementById('task-inp');
+    const v=inp?.value.trim();if(!v)return;
+    this._tempTasks.push(v);inp.value='';this.renderTempChips();
+  },
+  removeTempTask(i){this._tempTasks.splice(i,1);this.renderTempChips();},
+  renderTempChips(){
+    const c=document.getElementById('temp-chips');if(!c)return;
+    c.innerHTML=this._tempTasks.map((t,i)=>`<span class="task-chip-edit">${t}<button onclick="app.removeTempTask(${i})">×</button></span>`).join('');
+  },
+  saveAllocEdit(){
+    if(!this._editAllocKey)return;
+    this.allocations[this._editAllocKey]={
+      tasks:[...this._tempTasks],
+      pct:parseInt(document.getElementById('alloc-pct')?.value)||100,
+      status:document.getElementById('alloc-st')?.value||'planned'
+    };
+    this.save();this.closeModal();this.render();this.toast('Allocation saved');
+  },
+
+  // ── Dashboard ──
   vDashboard(){
     const today=new Date().toISOString().split('T')[0];
     const wk=new Date(Date.now()-7*864e5);
@@ -379,18 +652,42 @@ const app = {
       const dn=mine.filter(a=>a.done).length;
       const pct=mine.length?Math.round(dn/mine.length*100):0;
       const fc=pct===100?'fill-green':pct>=50?'fill-amber':'fill-red';
-      return `<div class="flex items-center gap-2 mb2" style="cursor:pointer" onclick="app.go('people','${o}')">
+      return`<div class="flex items-center gap-2 mb2" style="cursor:pointer" onclick="app.go('people','${o}')">
         <span class="xs muted" style="min-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o}</span>
         <div class="progress-track"><div class="progress-fill ${fc}" style="width:${pct}%"></div></div>
         <span class="xs muted" style="min-width:36px;text-align:right">${dn}/${mine.length}</span>
       </div>`;
     }).join('');
     const recentMom=this.notes.slice(0,4);
-    return `
+    // Allocation quick summary
+    const activeSp=this.sprints.find(s=>s.status==='active');
+    const allocSummary=activeSp?`
+      <div class="card mt3">
+        <div class="jbet" style="padding:.75rem 1.1rem;border-bottom:1px solid var(--border)">
+          <span class="fw6 sm">Allocation — ${activeSp.name}</span>
+          <button class="btn btn-ghost btn-xs" onclick="app.go('allocation')">View →</button>
+        </div>
+        <div style="padding:.6rem 1.1rem">
+          ${this.members.slice(0,6).map((m,i)=>{
+            const [col,bg]=this.memberColor(i);
+            const a=this.getAlloc(m.id,activeSp.id);
+            const pct=a.pct||100;
+            const fc=pct<60?'fill-green':pct<90?'fill-amber':'fill-red';
+            return`<div class="flex items-center gap-2 mb2">
+              <div class="m-av" style="background:${bg};color:${col};width:22px;height:22px;font-size:.55rem">${this.initials(m.name)}</div>
+              <span class="xs" style="min-width:70px;color:var(--text2)">${m.name}</span>
+              <div class="progress-track"><div class="progress-fill ${fc}" style="width:${pct}%"></div></div>
+              <span class="xs muted">${a.tasks.length} task${a.tasks.length!==1?'s':''}</span>
+            </div>`;
+          }).join('')}
+          ${this.members.length>6?`<div class="xs muted" style="padding-top:4px">+${this.members.length-6} more</div>`:''}
+        </div>
+      </div>`:'';
+    return`
     <div class="stats-grid">
       <div class="stat blue" onclick="app.go('mom')"><div><div class="stat-label">MOM this week</div><div class="stat-num">${momWk}</div></div><span class="stat-icon">📝</span></div>
       <div class="stat amber" onclick="app.go('actions')"><div><div class="stat-label">Open actions</div><div class="stat-num">${openAis.length}</div></div><span class="stat-icon">📋</span></div>
-      <div class="stat red" onclick="app.go('actions');app.todoFilter='overdue';app.render()"><div><div class="stat-label">Overdue actions</div><div class="stat-num">${overdueAis.length}</div></div><span class="stat-icon">⚠️</span></div>
+      <div class="stat red" onclick="app.go('actions')"><div><div class="stat-label">Overdue actions</div><div class="stat-num">${overdueAis.length}</div></div><span class="stat-icon">⚠️</span></div>
       <div class="stat green" onclick="app.go('todos')"><div><div class="stat-label">Pending todos</div><div class="stat-num">${pendT}</div></div><span class="stat-icon">✅</span></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:.875rem">
@@ -400,8 +697,9 @@ const app = {
             <span class="fw6 sm">Recent MOM</span>
             <button class="btn btn-ghost btn-xs" onclick="app.go('mom')">All →</button>
           </div>
-          ${recentMom.length===0?`<div class="empty"><span class="empty-icon">📝</span><div class="empty-title">No MOM yet</div></div>`:`<div>${recentMom.map(n=>this.momRow(n,true)).join('')}</div>`}
+          ${recentMom.length===0?`<div class="empty"><span class="empty-icon">📝</span><div class="empty-title">No MOM yet</div></div>`:recentMom.map(n=>this.momRow(n,true)).join('')}
         </div>
+        ${allocSummary}
       </div>
       <div style="display:flex;flex-direction:column;gap:.875rem">
         <div class="card">
@@ -411,42 +709,30 @@ const app = {
           </div>
           ${urgent.length===0?`<div class="empty" style="padding:1.25rem"><span class="empty-icon">🎉</span><div class="empty-title">All clear!</div></div>`:urgent.map(a=>this.aiRow(a,true)).join('')}
         </div>
-        ${owners.length?`
-        <div class="card">
-          <div class="jbet" style="padding:.75rem 1.1rem;border-bottom:1px solid var(--border)">
-            <span class="fw6 sm">Closure by person</span>
-            <button class="btn btn-ghost btn-xs" onclick="app.go('people')">Details →</button>
-          </div>
-          <div style="padding:.6rem 1.1rem">${ownerCards}</div>
-        </div>`:''}
+        ${owners.length?`<div class="card"><div class="jbet" style="padding:.75rem 1.1rem;border-bottom:1px solid var(--border)"><span class="fw6 sm">Closure by person</span><button class="btn btn-ghost btn-xs" onclick="app.go('people')">Details →</button></div><div style="padding:.6rem 1.1rem">${ownerCards}</div></div>`:''}
       </div>
     </div>`;
   },
 
-  // ─── MOM list ─────────────────────────────────────────
   vMom(){
-    return `
-    <div class="page-title">Minutes of Meeting</div>
+    return`<div class="page-title">Minutes of Meeting</div>
     <div class="filter-row">
       <div class="search-wrap"><span class="search-icon">🔍</span><input placeholder="Search MOM…" oninput="app.searchMom(this.value)"></div>
       <span class="xs muted">${this.notes.length} note${this.notes.length!==1?'s':''}</span>
     </div>
     <div class="card" id="mom-list">
-      ${this.notes.length===0
-        ?`<div class="empty"><span class="empty-icon">📝</span><div class="empty-title">No MOM yet</div><div class="xs muted">Hit the + button after your next meeting</div></div>`
-        :this.notes.map(n=>this.momRow(n,false)).join('')}
+      ${this.notes.length===0?`<div class="empty"><span class="empty-icon">📝</span><div class="empty-title">No MOM yet</div><div class="xs muted">Hit the + button after your next meeting</div></div>`:this.notes.map(n=>this.momRow(n,false)).join('')}
     </div>`;
   },
 
   momRow(n,compact){
     const d=new Date(n.date+'T12:00:00');
-    const day=d.getDate(), mon=d.toLocaleString('default',{month:'short'}).toUpperCase();
-    const ais=n.ais||[], dn=ais.filter(a=>a.done).length;
+    const day=d.getDate(),mon=d.toLocaleString('default',{month:'short'}).toUpperCase();
+    const ais=n.ais||[],dn=ais.filter(a=>a.done).length;
     const pct=ais.length?Math.round(dn/ais.length*100):null;
     const fc=pct===100?'fill-green':pct>=50?'fill-amber':'fill-red';
     const sm=JSON.stringify(n).replace(/'/g,"\\'");
-    return `
-    <div class="mom-row" onclick='app.momDetail(${sm})'>
+    return`<div class="mom-row" onclick='app.momDetail(${sm})'>
       <div class="date-badge"><div class="date-day">${day}</div><div class="date-mon">${mon}</div></div>
       <div class="mom-info">
         <div class="mom-title">${this.e(n.title)}</div>
@@ -459,8 +745,8 @@ const app = {
         ${ais.length&&!compact?`<div style="display:flex;align-items:center;gap:.4rem;margin-top:5px"><div class="progress-track" style="max-width:120px"><div class="progress-fill ${fc}" style="width:${pct}%"></div></div><span class="xs muted">${pct}%</span></div>`:''}
       </div>
       <div class="mom-actions">
-        <button class="btn-icon edit" onclick='event.stopPropagation();app.editMom(${sm})' title="Edit">✏️</button>
-        <button class="btn-icon del" onclick='event.stopPropagation();app.delMom("${n.id}")' title="Delete">🗑️</button>
+        <button class="btn-icon edit" onclick='event.stopPropagation();app.editMom(${sm})'>✏️</button>
+        <button class="btn-icon del" onclick='event.stopPropagation();app.delMom("${n.id}")'>🗑️</button>
       </div>
     </div>`;
   },
@@ -468,48 +754,40 @@ const app = {
   searchMom(q){
     const ql=q.toLowerCase();
     const list=document.getElementById('mom-list');if(!list)return;
-    const f=q?this.notes.filter(n=>n.title.toLowerCase().includes(ql)||(n.notes||'').toLowerCase().includes(ql)||(n.tags||[]).some(t=>t.toLowerCase().includes(ql))||(n.attendees||[]).some(a=>a.toLowerCase().includes(ql))):this.notes;
+    const f=q?this.notes.filter(n=>n.title.toLowerCase().includes(ql)||(n.notes||'').toLowerCase().includes(ql)):this.notes;
     list.innerHTML=f.length===0?`<div class="empty"><span class="empty-icon">🔍</span><div class="empty-title">No matches</div></div>`:f.map(n=>this.momRow(n,false)).join('');
   },
 
-  // ─── Action Items view ────────────────────────────────
   vActions(){
     const today=new Date().toISOString().split('T')[0];
     let all=this.allAis();
     const owners=this.allOwners();
-    if(this.ownerFilter) all=all.filter(a=>a.owner===this.ownerFilter);
-    const open=all.filter(a=>!a.done);
-    const done=all.filter(a=>a.done);
+    if(this.ownerFilter)all=all.filter(a=>a.owner===this.ownerFilter);
+    const open=all.filter(a=>!a.done),done=all.filter(a=>a.done);
     const overdue=open.filter(a=>a.due&&a.due<today);
     const dueT=open.filter(a=>a.due===today);
     const upco=open.filter(a=>a.due&&a.due>today);
     const noD=open.filter(a=>!a.due);
     const sec=(lbl,items,cls)=>items.length===0?'':
       `<div class="sh">${lbl} <span style="opacity:.6">${items.length}</span></div>${items.map(a=>this.aiRow(a,false,cls)).join('')}`;
-    const banner=this.todoFilter==='overdue'?`
-      <div class="filter-banner"><span class="fw6">🔴 Overdue actions</span><span class="muted">${overdue.length} items</span>
-      <button class="btn btn-ghost btn-xs" style="margin-left:auto" onclick="app.todoFilter='';app.render()">✕ Clear</button></div>`:'';
-    const body=this.todoFilter==='overdue'
-      ?(overdue.length?sec('🔴 Overdue',overdue,'overdue'):`<div class="empty"><span class="empty-icon">🎉</span><div class="empty-title">No overdue actions!</div></div>`)
-      :(all.length===0?`<div class="empty"><span class="empty-icon">📋</span><div class="empty-title">No action items yet</div><div class="xs muted">Add them when writing a MOM</div></div>`
-        :`${sec('🔴 Overdue',overdue,'overdue')}${sec('🟠 Due today',dueT,'today')}${sec('🟢 Upcoming',upco,'')}${sec('⚪ No due date',noD,'')}${sec('✅ Done',done,'')}` );
-    return `
-    <div class="page-title">Action Items</div>
+    const body=all.length===0
+      ?`<div class="empty"><span class="empty-icon">📋</span><div class="empty-title">No action items yet</div></div>`
+      :`${sec('🔴 Overdue',overdue,'overdue')}${sec('🟠 Due today',dueT,'today')}${sec('🟢 Upcoming',upco,'')}${sec('⚪ No due date',noD,'')}${sec('✅ Done',done,'')}`;
+    return`<div class="page-title">Action Items</div>
     <div class="filter-row">
       <div class="search-wrap"><span class="search-icon">🔍</span><input placeholder="Search actions…" oninput="app.searchAi(this.value)"></div>
       <span class="xs muted">${open.length} open · ${done.length} closed</span>
     </div>
-    ${owners.length?`<div class="pill-row"><span class="xs muted">Owner:</span>${owners.map(o=>`<button class="pill${this.ownerFilter===o?' active':''}" onclick="app.ownerFilter=app.ownerFilter==='${o}'?'':'${o}';app.render()">${o}</button>`).join('')}${this.ownerFilter?`<button class="btn btn-ghost btn-xs" onclick="app.ownerFilter='';app.render()">✕ Clear</button>`:''}</div>`:''}
-    ${banner}<div class="card" id="ai-list">${body}</div>`;
+    ${owners.length?`<div class="pill-row"><span class="xs muted">Owner:</span>${owners.map(o=>`<button class="pill${this.ownerFilter===o?' active':''}" onclick="app.ownerFilter=app.ownerFilter==='${o}'?'':'${o}';app.render()">${o}</button>`).join('')}${this.ownerFilter?`<button class="btn btn-ghost btn-xs" onclick="app.ownerFilter='';app.render()">✕</button>`:''}</div>`:''}
+    <div class="card" id="ai-list">${body}</div>`;
   },
 
-  aiRow(a, compact, cls){
+  aiRow(a,compact,cls){
     const today=new Date().toISOString().split('T')[0];
     const od=!a.done&&a.due&&a.due<today;
     const rowCls=cls||(od?'overdue':a.due===today?'today':'');
     const due=a.due?new Date(a.due+'T12:00:00').toLocaleDateString('en',{month:'short',day:'numeric'}):'';
-    return `
-    <div class="ai-row ${rowCls}">
+    return`<div class="ai-row ${rowCls}">
       <input type="checkbox" class="ai-cb" ${a.done?'checked':''} onchange="app.toggleAi('${a.noteId}','${a.id}',this)">
       <div class="ai-body">
         <div class="ai-text${a.done?' done':''}">${this.e(a.text)}</div>
@@ -524,54 +802,39 @@ const app = {
   },
 
   searchAi(q){
-    const ql=q.toLowerCase(), today=new Date().toISOString().split('T')[0];
+    const ql=q.toLowerCase(),today=new Date().toISOString().split('T')[0];
     let all=this.allAis();
-    if(this.ownerFilter) all=all.filter(a=>a.owner===this.ownerFilter);
-    const f=q?all.filter(a=>a.text.toLowerCase().includes(ql)||(a.owner||'').toLowerCase().includes(ql)||(a.noteTitle||'').toLowerCase().includes(ql)):all;
-    const open=f.filter(a=>!a.done), done=f.filter(a=>a.done);
+    if(this.ownerFilter)all=all.filter(a=>a.owner===this.ownerFilter);
+    const f=q?all.filter(a=>a.text.toLowerCase().includes(ql)||(a.owner||'').toLowerCase().includes(ql)):all;
+    const open=f.filter(a=>!a.done),done=f.filter(a=>a.done);
     const sec=(lbl,items,cls)=>items.length===0?'':
       `<div class="sh">${lbl} <span style="opacity:.6">${items.length}</span></div>${items.map(a=>this.aiRow(a,false,cls)).join('')}`;
     const list=document.getElementById('ai-list');if(!list)return;
-    list.innerHTML=`${sec('🔴 Overdue',open.filter(a=>a.due&&a.due<today),'overdue')}${sec('🟠 Due today',open.filter(a=>a.due===today),'today')}${sec('🟢 Upcoming',open.filter(a=>a.due&&a.due>today),'')  }${sec('⚪ No due date',open.filter(a=>!a.due),'') }${sec('✅ Done',done,'') }`
+    list.innerHTML=`${sec('🔴 Overdue',open.filter(a=>a.due&&a.due<today),'overdue')}${sec('🟠 Due today',open.filter(a=>a.due===today),'today')}${sec('🟢 Upcoming',open.filter(a=>a.due&&a.due>today),'') }${sec('⚪ No due date',open.filter(a=>!a.due),'') }${sec('✅ Done',done,'') }`
       ||`<div class="empty"><span class="empty-icon">🔍</span><div class="empty-title">No matches</div></div>`;
   },
 
-  toggleAi(noteId, aiId, cb){
-    const note=this.notes.find(n=>n.id===noteId); if(!note)return;
-    const ai=(note.ais||[]).find(a=>a.id===aiId); if(!ai)return;
-    ai.done=cb.checked; ai.closedAt=cb.checked?new Date().toISOString():null;
-    this.save(); setTimeout(()=>this.render(),280);
+  toggleAi(noteId,aiId,cb){
+    const note=this.notes.find(n=>n.id===noteId);if(!note)return;
+    const ai=(note.ais||[]).find(a=>a.id===aiId);if(!ai)return;
+    ai.done=cb.checked;ai.closedAt=cb.checked?new Date().toISOString():null;
+    this.save();setTimeout(()=>this.render(),280);
   },
 
-  // ─── Todos ────────────────────────────────────────────
   vTodos(){
     const today=new Date().toISOString().split('T')[0];
     const all=this.todos;
-    const cats={
-      overdue:all.filter(t=>t.status!=='done'&&t.due&&t.due<today),
-      today:all.filter(t=>t.status!=='done'&&t.due===today),
-      up:all.filter(t=>t.status!=='done'&&t.due&&t.due>today),
-      none:all.filter(t=>t.status!=='done'&&!t.due),
-      done:all.filter(t=>t.status==='done'),
-      pending:all.filter(t=>t.status!=='done')
-    };
+    const cats={overdue:all.filter(t=>t.status!=='done'&&t.due&&t.due<today),today:all.filter(t=>t.status!=='done'&&t.due===today),up:all.filter(t=>t.status!=='done'&&t.due&&t.due>today),none:all.filter(t=>t.status!=='done'&&!t.due),done:all.filter(t=>t.status==='done')};
     const sec=(lbl,items,cls)=>items.length===0?'':
       `<div class="sh">${lbl} <span style="opacity:.6">${items.length}</span></div>${items.map(t=>this.todoRow(t,cls)).join('')}`;
-    const banner=this.todoFilter?`
-      <div class="filter-banner"><span class="fw6">${this.todoFilter==='overdue'?'🔴 Overdue':'⏳ Pending'}</span>
-      <span class="muted">${cats[this.todoFilter]?.length||0} items</span>
-      <button class="btn btn-ghost btn-xs" style="margin-left:auto" onclick="app.todoFilter='';app.render()">✕ Clear</button></div>`:'';
-    let body='';
-    if(this.todoFilter==='overdue') body=cats.overdue.length?sec('🔴 Overdue',cats.overdue,'overdue'):`<div class="empty"><span class="empty-icon">🎉</span><div class="empty-title">No overdue todos!</div></div>`;
-    else if(this.todoFilter==='pending') body=cats.pending.length?`${sec('🔴 Overdue',cats.overdue,'overdue')}${sec('🟠 Due today',cats.today,'today')}${sec('🟢 Upcoming',cats.up,'')}${sec('⚪ No due date',cats.none,'')}`:`<div class="empty"><span class="empty-icon">🎉</span><div class="empty-title">All caught up!</div></div>`;
-    else body=all.length===0?`<div class="empty"><span class="empty-icon">✅</span><div class="empty-title">No todos yet</div></div>`:`${sec('🔴 Overdue',cats.overdue,'overdue')}${sec('🟠 Due today',cats.today,'today')}${sec('🟢 Upcoming',cats.up,'')}${sec('⚪ No due date',cats.none,'')}${sec('✅ Done',cats.done,'')}`;
-    return `
-    <div class="page-title">Todos</div>
+    const body=all.length===0?`<div class="empty"><span class="empty-icon">✅</span><div class="empty-title">No todos yet</div></div>`:
+      `${sec('🔴 Overdue',cats.overdue,'overdue')}${sec('🟠 Due today',cats.today,'today')}${sec('🟢 Upcoming',cats.up,'')}${sec('⚪ No due date',cats.none,'')}${sec('✅ Done',cats.done,'')}`;
+    return`<div class="page-title">Todos</div>
     <div class="filter-row">
       <div class="search-wrap"><span class="search-icon">🔍</span><input placeholder="Search todos…" oninput="app.searchTodo(this.value)"></div>
       <button class="btn btn-primary btn-sm" onclick="app.todoForm()">+ Todo</button>
     </div>
-    ${banner}<div class="card" id="todo-list">${body}</div>`;
+    <div class="card" id="todo-list">${body}</div>`;
   },
 
   todoRow(t,cls){
@@ -579,8 +842,7 @@ const app = {
     const priB={high:'badge-red',medium:'badge-amber',low:'badge-green'};
     const due=t.due?new Date(t.due+'T12:00:00').toLocaleDateString('en',{month:'short',day:'numeric'}):'';
     const sm=JSON.stringify(t).replace(/'/g,"\\'");
-    return `
-    <div class="todo-row ${cls}">
+    return`<div class="todo-row ${cls}">
       <input type="checkbox" class="todo-cb" ${t.status==='done'?'checked':''} onchange="app.toggleTodo('${t.id}',this)">
       <div class="todo-body">
         <div class="todo-title${t.status==='done'?' done':''}">${this.e(t.title)}</div>
@@ -588,19 +850,18 @@ const app = {
         <div class="todo-meta">
           ${t.priority?`<span class="dot ${priD[t.priority]}"></span><span class="badge ${priB[t.priority]||'badge-gray'}">${t.priority}</span>`:''}
           ${due?`<span class="xs muted">📅 ${due}</span>`:''}
-          ${t.status==='in-progress'?`<span class="badge badge-blue">in progress</span>`:''}
           ${(t.tags||[]).map(tg=>`<span class="tag">#${tg}</span>`).join('')}
         </div>
       </div>
       <div class="todo-actions">
-        <button class="btn-icon edit" onclick='app.todoForm(${sm})' title="Edit">✏️</button>
-        <button class="btn-icon del" onclick='app.delTodo("${t.id}")' title="Delete">🗑️</button>
+        <button class="btn-icon edit" onclick='app.todoForm(${sm})'>✏️</button>
+        <button class="btn-icon del" onclick='app.delTodo("${t.id}")'>🗑️</button>
       </div>
     </div>`;
   },
 
   searchTodo(q){
-    const ql=q.toLowerCase(), today=new Date().toISOString().split('T')[0];
+    const ql=q.toLowerCase(),today=new Date().toISOString().split('T')[0];
     const f=q?this.todos.filter(t=>t.title.toLowerCase().includes(ql)):this.todos;
     const cats={overdue:f.filter(t=>t.status!=='done'&&t.due&&t.due<today),today:f.filter(t=>t.status!=='done'&&t.due===today),up:f.filter(t=>t.status!=='done'&&t.due&&t.due>today),none:f.filter(t=>t.status!=='done'&&!t.due),done:f.filter(t=>t.status==='done')};
     const sec=(l,items,cls)=>items.length===0?'':
@@ -610,99 +871,74 @@ const app = {
       ||`<div class="empty"><span class="empty-icon">🔍</span><div class="empty-title">No matches</div></div>`;
   },
 
-  // ─── People view ──────────────────────────────────────
   vPeople(){
-    const all=this.allAis();
-    const owners=this.allOwners();
-    if(this.personView && owners.includes(this.personView)){
+    const all=this.allAis(),owners=this.allOwners();
+    if(this.personView&&owners.includes(this.personView)){
       const o=this.personView;
       const mine=all.filter(a=>a.owner===o);
-      const dn=mine.filter(a=>a.done);
-      const open=mine.filter(a=>!a.done);
+      const dn=mine.filter(a=>a.done),open=mine.filter(a=>!a.done);
       const today=new Date().toISOString().split('T')[0];
       const overdue=open.filter(a=>a.due&&a.due<today);
       const pct=mine.length?Math.round(dn.length/mine.length*100):0;
       const fc=pct===100?'fill-green':pct>=50?'fill-amber':'fill-red';
       const sec=(lbl,items,cls)=>items.length===0?'':
         `<div class="sh">${lbl} <span style="opacity:.6">${items.length}</span></div>${items.map(a=>this.aiRow(a,false,cls)).join('')}`;
-      return `
-      <div class="flex items-center gap-2 mb4">
+      return`<div class="flex items-center gap-2 mb4">
         <button class="btn btn-ghost btn-sm" onclick="app.personView=null;app.render()">← Back</button>
         <div class="person-av" style="width:40px;height:40px;font-size:1rem">${o[0].toUpperCase()}</div>
         <div><div class="fw7" style="font-size:1rem">${o}</div><div class="xs muted">${mine.length} total · ${dn.length} closed · ${open.length} open${overdue.length?` · <span style="color:var(--red)">${overdue.length} overdue</span>`:''}</div></div>
       </div>
-      <div class="flex items-center gap-2 mb4">
-        <div class="progress-track"><div class="progress-fill ${fc}" style="width:${pct}%"></div></div>
-        <span class="xs muted">${pct}% closed</span>
-      </div>
+      <div class="flex items-center gap-2 mb4"><div class="progress-track"><div class="progress-fill ${fc}" style="width:${pct}%"></div></div><span class="xs muted">${pct}% closed</span></div>
       <div class="card">
         ${mine.length===0?`<div class="empty"><span class="empty-icon">✅</span><div class="empty-title">No actions for ${o}</div></div>`
           :`${sec('🔴 Overdue',overdue,'overdue')}${sec('🟠 Due today',open.filter(a=>a.due===today),'today')}${sec('🟢 Upcoming',open.filter(a=>a.due&&a.due>today),'') }${sec('⚪ No due date',open.filter(a=>!a.due),'') }${sec('✅ Done',dn,'') }`}
       </div>`;
     }
-    if(owners.length===0) return `<div class="page-title">People</div><div class="empty card"><span class="empty-icon">👥</span><div class="empty-title">No people yet</div><div class="xs muted">Add owners to action items in your MOM</div></div>`;
+    if(!owners.length)return`<div class="page-title">People</div><div class="empty card"><span class="empty-icon">👥</span><div class="empty-title">No people yet</div></div>`;
     const cards=owners.map(o=>{
       const mine=all.filter(a=>a.owner===o);
-      const dn=mine.filter(a=>a.done).length;
-      const open=mine.filter(a=>!a.done).length;
+      const dn=mine.filter(a=>a.done).length,open=mine.filter(a=>!a.done).length;
       const today=new Date().toISOString().split('T')[0];
       const ov=mine.filter(a=>!a.done&&a.due&&a.due<today).length;
       const pct=mine.length?Math.round(dn/mine.length*100):0;
       const fc=pct===100?'fill-green':pct>=50?'fill-amber':'fill-red';
-      return `<div class="person-card" onclick="app.personView='${o}';app.render()">
-        <div class="flex items-center gap-3 mb3">
-          <div class="person-av">${o[0].toUpperCase()}</div>
-          <div><div class="fw6">${o}</div><div class="xs muted">${open} open · ${dn} closed${ov?` · <span style="color:var(--red)">${ov} overdue</span>`:''}</div></div>
-          <span class="xs muted" style="margin-left:auto">${pct}%</span>
-        </div>
+      return`<div class="person-card" onclick="app.personView='${o}';app.render()">
+        <div class="flex items-center gap-3 mb3"><div class="person-av">${o[0].toUpperCase()}</div><div><div class="fw6">${o}</div><div class="xs muted">${open} open · ${dn} closed${ov?` · <span style="color:var(--red)">${ov} overdue</span>`:''}</div></div><span class="xs muted" style="margin-left:auto">${pct}%</span></div>
         <div class="progress-track"><div class="progress-fill ${fc}" style="width:${pct}%"></div></div>
       </div>`;
     }).join('');
-    return `<div class="page-title">People</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem">${cards}</div>`;
+    return`<div class="page-title">People</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem">${cards}</div>`;
   },
 
-  // ─── CRUD ─────────────────────────────────────────────
   saveMom(data){
     const note={...data,id:data.id||'n_'+Date.now(),createdAt:data.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
-    if(data.id){const i=this.notes.findIndex(n=>n.id===data.id);if(i>=0)this.notes[i]=note;}
-    else this.notes.unshift(note);
+    if(data.id){const i=this.notes.findIndex(n=>n.id===data.id);if(i>=0)this.notes[i]=note;}else this.notes.unshift(note);
     this.save();this.render();
   },
   delMom(id){
     if(!confirm('Delete this MOM and its action items?'))return;
-    this.notes=this.notes.filter(n=>n.id!==id);
-    this.save();this.render();this.toast('MOM deleted');
+    this.notes=this.notes.filter(n=>n.id!==id);this.save();this.render();this.toast('MOM deleted');
   },
   saveTodo2(data){
     const todo={...data,id:data.id||'t_'+Date.now(),createdAt:data.createdAt||new Date().toISOString()};
-    if(data.id){const i=this.todos.findIndex(t=>t.id===data.id);if(i>=0)this.todos[i]=todo;}
-    else this.todos.push(todo);
+    if(data.id){const i=this.todos.findIndex(t=>t.id===data.id);if(i>=0)this.todos[i]=todo;}else this.todos.push(todo);
     this.save();this.render();
   },
-  delTodo(id){
-    if(!confirm('Delete this todo?'))return;
-    this.todos=this.todos.filter(t=>t.id!==id);
-    this.save();this.render();this.toast('Todo deleted');
-  },
-  toggleTodo(id,cb){
-    const t=this.todos.find(t=>t.id===id);if(!t)return;
-    t.status=cb.checked?'done':'open';
-    this.save();setTimeout(()=>this.render(),280);
-  },
+  delTodo(id){if(!confirm('Delete this todo?'))return;this.todos=this.todos.filter(t=>t.id!==id);this.save();this.render();this.toast('Todo deleted');},
+  toggleTodo(id,cb){const t=this.todos.find(t=>t.id===id);if(!t)return;t.status=cb.checked?'done':'open';this.save();setTimeout(()=>this.render(),280);},
+
   exportData(){
-    const b=new Blob([JSON.stringify({notes:this.notes,todos:this.todos,at:new Date().toISOString()},null,2)],{type:'application/json'});
+    const b=new Blob([JSON.stringify({notes:this.notes,todos:this.todos,members:this.members,sprints:this.sprints,allocations:this.allocations,at:new Date().toISOString()},null,2)],{type:'application/json'});
     const a=document.createElement('a');a.href=URL.createObjectURL(b);
-    a.download=`mom-todos-${new Date().toISOString().split('T')[0]}.json`;a.click();
-    URL.revokeObjectURL(a.href);this.toast('Exported');
+    a.download=`mom-todos-${new Date().toISOString().split('T')[0]}.json`;a.click();URL.revokeObjectURL(a.href);this.toast('Exported');
   },
   importData(e){
     const file=e.target.files[0];if(!file)return;
     const r=new FileReader();
-    r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(confirm('Replace current data?')){this.notes=d.notes||[];this.todos=d.todos||[];this.save();this.render();this.toast('Imported');}}catch{this.toast('Import failed');}};
+    r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(confirm('Replace current data?')){this.notes=d.notes||[];this.todos=d.todos||[];this.members=d.members||DEFAULT_MEMBERS;this.sprints=d.sprints||DEFAULT_SPRINTS;this.allocations=d.allocations||{};this.save();this.render();this.toast('Imported');}}catch{this.toast('Import failed');}};
     r.readAsText(file);
   },
 
-  // ─── Modals ───────────────────────────────────────────
   modal(html,size){
     const ov=document.createElement('div');ov.className='overlay';
     ov.innerHTML=`<div class="modal${size?' '+size:''}">${html}</div>`;
@@ -711,22 +947,15 @@ const app = {
   },
   closeModal(){document.querySelector('.overlay')?.remove();},
 
-  // ─── Quick Capture ────────────────────────────────────
   quickCapture(){
     this.modal(`
       <div class="mhead"><h2>⚡ Quick capture</h2><button class="btn-icon" onclick="app.closeModal()">✕</button></div>
       <div class="mbody">
-        <div class="form-row">
-          <label class="lbl">Meeting title *</label>
-          <input type="text" id="qc-title" placeholder="e.g., RTB Daily Syncup">
-        </div>
-        <div class="form-row">
-          <label class="lbl">Date</label>
-          <input type="date" id="qc-date" value="${new Date().toISOString().split('T')[0]}" style="width:160px">
-        </div>
+        <div class="form-row"><label class="lbl">Meeting title *</label><input type="text" id="qc-title" placeholder="e.g., Sprint Planning S338"></div>
+        <div class="form-row"><label class="lbl">Date</label><input type="date" id="qc-date" value="${new Date().toISOString().split('T')[0]}" style="width:160px"></div>
         <div class="form-row">
           <label class="lbl">Notes & Action Items</label>
-          <textarea class="qc-area" id="qc-body" rows="10" placeholder="Just write freely…&#10;&#10;For action items, start a line with [ ] and add @owner:&#10;&#10;[ ] Follow up on RCA @Luqman&#10;[ ] Send handoff doc @Abhishek due:2026-04-02&#10;[ ] Review Q2 plan @Tavi"></textarea>
+          <textarea class="qc-area" id="qc-body" rows="10" placeholder="[ ] Follow up on RCA @Arafat&#10;[ ] Send handoff doc @Rajashree due:2026-04-10"></textarea>
           <div class="qc-hint">Lines starting with <code>[ ]</code> become action items. Add <code>@Name</code> for owner and <code>due:YYYY-MM-DD</code> for due date.</div>
         </div>
       </div>
@@ -743,30 +972,22 @@ const app = {
     const date=document.getElementById('qc-date')?.value;
     const body=document.getElementById('qc-body')?.value||'';
     if(!title){this.toast('Please enter a meeting title');return;}
-    const lines=body.split('\n');
-    const ais=[], noteLines=[];
+    const lines=body.split('\n'),ais=[],noteLines=[];
     lines.forEach(line=>{
       const aiMatch=line.match(/^\[\s*\]\s*(.+)/);
-      if(aiMatch){
-        let text=aiMatch[1].trim();
-        let owner='', due='';
-        const ownerM=text.match(/@(\w+)/);
-        if(ownerM){owner=ownerM[1];text=text.replace(ownerM[0],'').trim();}
-        const dueM=text.match(/due:(\d{4}-\d{2}-\d{2})/);
-        if(dueM){due=dueM[1];text=text.replace(dueM[0],'').trim();}
+      if(aiMatch){let text=aiMatch[1].trim(),owner='',due='';
+        const ownerM=text.match(/@(\w+)/);if(ownerM){owner=ownerM[1];text=text.replace(ownerM[0],'').trim();}
+        const dueM=text.match(/due:(\d{4}-\d{2}-\d{2})/);if(dueM){due=dueM[1];text=text.replace(dueM[0],'').trim();}
         ais.push({id:'a_'+Date.now()+'_'+Math.random().toString(36).slice(2),text,owner,due,done:false});
-      } else noteLines.push(line);
+      }else noteLines.push(line);
     });
-    const notes=noteLines.join('\n').trim();
-    this.saveMom({title,date,notes,ais,attendees:[],tags:[],id:'',createdAt:''});
-    this.closeModal();
-    this.toast(`MOM saved${ais.length?' with '+ais.length+' action item'+(ais.length>1?'s':''):''}`);
+    this.saveMom({title,date,notes:noteLines.join('\n').trim(),ais,attendees:[],tags:[],id:'',createdAt:''});
+    this.closeModal();this.toast(`MOM saved${ais.length?' with '+ais.length+' action item'+(ais.length>1?'s':''):''}`);
   },
 
-  // ─── MOM detail modal ─────────────────────────────────
   momDetail(n){
     const d=new Date(n.date+'T12:00:00').toLocaleDateString('en',{weekday:'short',year:'numeric',month:'long',day:'numeric'});
-    const ais=n.ais||[], dn=ais.filter(a=>a.done).length;
+    const ais=n.ais||[],dn=ais.filter(a=>a.done).length;
     const pct=ais.length?Math.round(dn/ais.length*100):null;
     const fc=pct===100?'fill-green':pct>=50?'fill-amber':'fill-red';
     this.modal(`
@@ -775,27 +996,10 @@ const app = {
         <div class="xs muted mb3">📅 ${d}</div>
         ${(n.attendees||[]).length?`<div class="mb3"><div class="detail-label">Attendees</div><div class="flex gap-2" style="flex-wrap:wrap">${n.attendees.map(a=>`<span class="attendee-chip"><span class="av-blue">${a[0].toUpperCase()}</span>${a}</span>`).join('')}</div></div>`:''}
         ${n.notes?`<div class="mb3"><div class="detail-label">Notes</div><div class="notes-box">${this.e(n.notes)}</div></div>`:''}
-        ${ais.length?`
-        <div class="mb3">
-          <div class="jbet mb2">
-            <div class="detail-label" style="margin:0">Action Items</div>
-            <span class="xs muted">${dn}/${ais.length} closed${pct!==null?' · '+pct+'%':''}</span>
-          </div>
+        ${ais.length?`<div class="mb3"><div class="jbet mb2"><div class="detail-label" style="margin:0">Action Items</div><span class="xs muted">${dn}/${ais.length} closed</span></div>
           ${pct!==null?`<div class="flex items-center gap-2 mb3"><div class="progress-track"><div class="progress-fill ${fc}" style="width:${pct}%"></div></div><span class="xs muted">${pct}%</span></div>`:''}
-          <div>${ais.map(a=>`
-            <div class="ai-row">
-              <input type="checkbox" class="ai-cb" ${a.done?'checked':''} onchange="app.toggleAi('${n.id}','${a.id}',this)">
-              <div class="ai-body">
-                <div class="ai-text${a.done?' done':''}">${this.e(a.text)}</div>
-                <div class="ai-meta">
-                  ${a.owner?`<span class="owner-chip"><span class="owner-av">${a.owner[0].toUpperCase()}</span>${a.owner}</span>`:''}
-                  ${a.due?`<span class="xs muted">📅 ${new Date(a.due+'T12:00:00').toLocaleDateString('en',{month:'short',day:'numeric'})}</span>`:''}
-                  ${a.done&&a.closedAt?`<span class="badge badge-green">closed ${new Date(a.closedAt).toLocaleDateString('en',{month:'short',day:'numeric'})}</span>`:''}
-                </div>
-              </div>
-            </div>`).join('')}</div>
+          <div>${ais.map(a=>`<div class="ai-row"><input type="checkbox" class="ai-cb" ${a.done?'checked':''} onchange="app.toggleAi('${n.id}','${a.id}',this)"><div class="ai-body"><div class="ai-text${a.done?' done':''}">${this.e(a.text)}</div><div class="ai-meta">${a.owner?`<span class="owner-chip"><span class="owner-av">${a.owner[0].toUpperCase()}</span>${a.owner}</span>`:''}</div></div></div>`).join('')}</div>
         </div>`:''}
-        ${(n.tags||[]).length?`<div><div class="detail-label">Tags</div><div class="flex gap-2" style="flex-wrap:wrap">${n.tags.map(t=>`<span class="tag">#${t}</span>`).join('')}</div></div>`:''}
       </div>
       <div class="mfoot">
         <button class="btn btn-ghost" onclick="app.delMom('${n.id}');app.closeModal()" style="color:var(--red)">Delete</button>
@@ -806,7 +1010,6 @@ const app = {
     `,'modal-wide');
   },
 
-  // ─── Full MOM form (for editing) ──────────────────────
   editMom(note){
     const today=new Date().toISOString().split('T')[0];
     this._attendees=note?.attendees?[...note.attendees]:[];
@@ -815,16 +1018,10 @@ const app = {
     this.modal(`
       <div class="mhead"><h2>Edit MOM</h2><button class="btn-icon" onclick="app.closeModal()">✕</button></div>
       <div class="mbody">
-        <div class="form-row">
-          <label class="lbl">Title *</label>
-          <input type="text" id="ef-title" value="${this.e(note?.title||'')}">
-        </div>
+        <div class="form-row"><label class="lbl">Title *</label><input type="text" id="ef-title" value="${this.e(note?.title||'')}"></div>
         <div class="grid-2">
           <div class="form-row"><label class="lbl">Date *</label><input type="date" id="ef-date" value="${note?.date||today}"></div>
-          <div class="form-row">
-            <label class="lbl">Attendees</label>
-            <div class="flex gap-2"><input type="text" id="ef-att" placeholder="Name + Enter" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addAtt()}"><button class="btn btn-ghost btn-sm" onclick="app.addAtt()">+</button></div>
-          </div>
+          <div class="form-row"><label class="lbl">Attendees</label><div class="flex gap-2"><input type="text" id="ef-att" placeholder="Name + Enter" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addAtt()}"><button class="btn btn-ghost btn-sm" onclick="app.addAtt()">+</button></div></div>
         </div>
         <div id="att-list" class="flex gap-2 mb3" style="flex-wrap:wrap;min-height:0"></div>
         <div class="form-row"><label class="lbl">Notes</label><textarea id="ef-notes" rows="6">${this.e(note?.notes||'')}</textarea></div>
@@ -833,18 +1030,14 @@ const app = {
           <div class="ai-builder">
             <div class="ai-builder-inputs">
               <input type="text" id="ei-text" placeholder="Action item" style="flex:2" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addAiItem()}">
-              <input type="text" id="ei-owner" placeholder="Owner" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addAiItem()}">
+              <input type="text" id="ei-owner" placeholder="Owner" style="flex:1">
               <input type="date" id="ei-due" style="flex:1">
               <button class="btn btn-ghost btn-sm" onclick="app.addAiItem()">+</button>
             </div>
             <div id="ai-item-list"></div>
           </div>
         </div>
-        <div class="form-row">
-          <label class="lbl">Tags</label>
-          <div class="flex gap-2"><input type="text" id="ef-tag" placeholder="Tag + Enter" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addTag()}"><button class="btn btn-ghost btn-sm" onclick="app.addTag()">+</button></div>
-          <div id="tag-list" class="flex gap-2 mt2" style="flex-wrap:wrap;min-height:0"></div>
-        </div>
+        <div class="form-row"><label class="lbl">Tags</label><div class="flex gap-2"><input type="text" id="ef-tag" placeholder="Tag + Enter" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addTag()}"><button class="btn btn-ghost btn-sm" onclick="app.addTag()">+</button></div><div id="tag-list" class="flex gap-2 mt2" style="flex-wrap:wrap;min-height:0"></div></div>
         <input type="hidden" id="ef-id" value="${note?.id||''}">
         <input type="hidden" id="ef-created" value="${note?.createdAt||''}">
       </div>
@@ -885,24 +1078,19 @@ const app = {
     this.closeModal();this.toast('MOM updated');
   },
 
-  // ─── Todo form ────────────────────────────────────────
   todoForm(todo){
     this._ttags=todo?.tags?[...todo.tags]:[];
     this.modal(`
       <div class="mhead"><h2>${todo?'Edit todo':'New todo'}</h2><button class="btn-icon" onclick="app.closeModal()">✕</button></div>
       <div class="mbody">
         <div class="form-row"><label class="lbl">Title *</label><input type="text" id="tf-title" value="${this.e(todo?.title||'')}" placeholder="What needs to be done?"></div>
-        <div class="form-row"><label class="lbl">Description</label><textarea id="tf-desc" rows="2" placeholder="More context…">${this.e(todo?.desc||'')}</textarea></div>
+        <div class="form-row"><label class="lbl">Description</label><textarea id="tf-desc" rows="2">${this.e(todo?.desc||'')}</textarea></div>
         <div class="grid-3">
           <div class="form-row"><label class="lbl">Priority</label><select id="tf-pri">${['high','medium','low'].map(p=>`<option value="${p}"${todo?.priority===p?' selected':''}>${p}</option>`).join('')}</select></div>
           <div class="form-row"><label class="lbl">Due date</label><input type="date" id="tf-due" value="${todo?.due||''}"></div>
           <div class="form-row"><label class="lbl">Status</label><select id="tf-st">${['open','in-progress','done'].map(s=>`<option value="${s}"${todo?.status===s?' selected':''}>${s}</option>`).join('')}</select></div>
         </div>
-        <div class="form-row">
-          <label class="lbl">Tags</label>
-          <div class="flex gap-2"><input type="text" id="tf-tag" placeholder="Tag + Enter" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addTTag()}"><button class="btn btn-ghost btn-sm" onclick="app.addTTag()">+</button></div>
-          <div id="ttag-list" class="flex gap-2 mt2" style="flex-wrap:wrap;min-height:0"></div>
-        </div>
+        <div class="form-row"><label class="lbl">Tags</label><div class="flex gap-2"><input type="text" id="tf-tag" placeholder="Tag + Enter" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();app.addTTag()}"><button class="btn btn-ghost btn-sm" onclick="app.addTTag()">+</button></div><div id="ttag-list" class="flex gap-2 mt2" style="flex-wrap:wrap;min-height:0"></div></div>
         <input type="hidden" id="tf-id" value="${todo?.id||''}">
         <input type="hidden" id="tf-created" value="${todo?.createdAt||''}">
       </div>
